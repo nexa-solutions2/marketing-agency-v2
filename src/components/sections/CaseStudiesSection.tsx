@@ -1,12 +1,14 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { CASE_STUDIES, HERO_PILLARS } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import { ArrowRightDoubleIcon, BtnCircleArrowIcon } from '@/components/icons/OrisaIcons';
 
 export function CaseStudiesSection() {
-  const { setActiveModal } = useSite();
+  const { navigateTo } = useSite();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const categories = useMemo(
@@ -37,29 +39,38 @@ export function CaseStudiesSection() {
           </div>
           <div className="col-xxl-3 col-lg-4 ms-auto d-flex justify-content-lg-end">
             <div className="at-btn-group">
-              <button
-                type="button"
-                className="at-btn-circle border-0"
-                aria-label="Request a similar case study"
-                onClick={() => setActiveModal({ type: 'audit', source: 'Work Portfolio CTA' })}
+              <Link
+                href="/free-seo-audit"
+                className="at-btn-circle"
+                aria-label="Request a project proposal"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/free-seo-audit');
+                }}
               >
                 <BtnCircleArrowIcon />
-              </button>
-              <button
-                type="button"
-                className="at-btn z-index-1 border-0"
-                onClick={() => setActiveModal({ type: 'audit', source: 'Work Portfolio CTA' })}
+              </Link>
+              <Link
+                href="/free-seo-audit"
+                className="at-btn z-index-1"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/free-seo-audit');
+                }}
               >
                 Start Your Project
-              </button>
-              <button
-                type="button"
-                className="at-btn-circle border-0"
-                aria-label="Request a similar case study"
-                onClick={() => setActiveModal({ type: 'audit', source: 'Work Portfolio CTA' })}
+              </Link>
+              <Link
+                href="/free-seo-audit"
+                className="at-btn-circle"
+                aria-label="Request a project proposal"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/free-seo-audit');
+                }}
               >
                 <BtnCircleArrowIcon />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -84,77 +95,86 @@ export function CaseStudiesSection() {
         </div>
 
         <div className="row">
-          {visibleStudies.map((study) => (
-            <article
-              key={study.id}
-              id={study.id}
-              className="alt-portfolio-item card-portfolio mb-50 at-hover-item col-lg-6"
-              data-category={study.category}
-            >
-              <a
-                href={`#${study.id}`}
-                className="alt-portfolio-thumb mb-15 p-relative fix d-block"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setActiveModal({ type: 'case-study', item: study });
-                }}
+          {visibleStudies.map((study) => {
+            const caseHref = `/work/${study.slug ?? study.id}`;
+            return (
+              <article
+                key={study.id}
+                id={study.id}
+                className="alt-portfolio-item card-portfolio mb-50 at-hover-item col-lg-6"
+                data-category={study.category}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="w-100 alt-portfolio-img" src={study.image} alt={study.title} />
-                <div className="alt-portfolio-btn">
-                  <div className="content changeless">
-                    <span className="bg-transparent text-uppercase border px-3 py-1 rounded-[5px] common-white fz-font-label">
-                      {study.category}
-                    </span>
-                    <h3 className="h5 fw-500 text-white mb-0 mt-15">{study.metric}</h3>
-                  </div>
-                </div>
-                {study.featured && (
-                  <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white z-index-3">
-                    FEATURED CASE
-                  </span>
-                )}
-              </a>
-
-              <div className="alt-portfolio-content d-flex justify-content-between rounded-[5px] mb-2">
-                <h3 className="h6 alt-portfolio-title mb-0 fw-600">
-                  <a
-                    href={`#${study.id}`}
-                    className="common-underline"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActiveModal({ type: 'case-study', item: study });
-                    }}
-                  >
-                    {study.title}
-                  </a>
-                </h3>
-                <a
-                  href={`#${study.id}`}
-                  className="alt-portfolio-plus neutral-950 d-flex align-items-center gap-2"
+                <Link
+                  href={caseHref}
+                  className="alt-portfolio-thumb mb-15 p-relative fix d-block"
                   onClick={(e) => {
                     e.preventDefault();
-                    setActiveModal({ type: 'case-study', item: study });
+                    navigateTo(caseHref);
                   }}
                 >
-                  <span className="fz-font-label neutral-900 text-uppercase fw-600">View case</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none" aria-hidden="true">
-                    <path d="M4.512 10.8V0H6.984V10.8H4.512ZM0 6.6V4.2H11.52V6.6H0Z" fill="currentColor" />
-                  </svg>
-                </a>
-              </div>
+                  <Image
+                    className="w-100 alt-portfolio-img"
+                    src={study.image}
+                    alt={study.title}
+                    width={1920}
+                    height={869}
+                    sizes="(max-width: 991px) 94vw, 600px"
+                  />
+                  <div className="alt-portfolio-btn">
+                    <div className="content changeless">
+                      <span className="bg-transparent text-uppercase border px-3 py-1 rounded-[5px] common-white fz-font-label">
+                        {study.category}
+                      </span>
+                      <h3 className="h5 fw-500 text-white mb-0 mt-15">{study.metric}</h3>
+                    </div>
+                  </div>
+                  {study.featured && (
+                    <span className="alt-portfolio-tag bg-theme-primary px-3 py-2 rounded-pill p-absolute top-0 end-0 m-4 fz-10 fw-600 text-white z-index-3">
+                      FEATURED CASE
+                    </span>
+                  )}
+                </Link>
 
-              <p className="fz-font-md neutral-500 mb-3">{study.description}</p>
+                <div className="alt-portfolio-content d-flex justify-content-between rounded-[5px] mb-2">
+                  <h3 className="h6 alt-portfolio-title mb-0 fw-600">
+                    <Link
+                      href={caseHref}
+                      className="common-underline"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo(caseHref);
+                      }}
+                    >
+                      {study.title}
+                    </Link>
+                  </h3>
+                  <Link
+                    href={caseHref}
+                    className="alt-portfolio-plus neutral-950 d-flex align-items-center gap-2"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo(caseHref);
+                    }}
+                  >
+                    <span className="fz-font-label neutral-900 text-uppercase fw-600">View case</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="11" viewBox="0 0 12 11" fill="none" aria-hidden="true">
+                      <path d="M4.512 10.8V0H6.984V10.8H4.512ZM0 6.6V4.2H11.52V6.6H0Z" fill="currentColor" />
+                    </svg>
+                  </Link>
+                </div>
 
-              <div className="d-flex flex-wrap gap-2">
-                {study.channels.map((ch) => (
-                  <span key={ch} className="orisa-pill-link">
-                    {ch}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+                <p className="fz-font-md neutral-500 mb-3">{study.description}</p>
+
+                <div className="d-flex flex-wrap gap-2">
+                  {study.channels.map((ch) => (
+                    <span key={ch} className="orisa-pill-link">
+                      {ch}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <div className="row">

@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { EXPANDED_SERVICE_TRACKS, SERVICES } from '@/data/marketing-data';
+import Image from 'next/image';
+import { SERVICES } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import {
   ArrowRightDoubleIcon,
@@ -9,6 +10,33 @@ import {
   IsometricShapesIcon,
   ServiceIcon,
 } from '@/components/icons/OrisaIcons';
+
+const FEATURED_SERVICE_LINKS = [
+  {
+    href: '/services/seo-services',
+    badge: 'Local & Technical Search',
+    title: 'SEO Services India & Google Maps Growth',
+    summary: 'Commercial keyword architecture, GBP optimization & Core Web Vitals.',
+  },
+  {
+    href: '/services/website-development',
+    badge: 'Web Engineering',
+    title: 'Fast Custom Website & Ecommerce Development',
+    summary: 'Mobile-first Next.js & Shopify builds ready to convert.',
+  },
+  {
+    href: '/services/google-ads-ppc',
+    badge: 'Paid Acquisition',
+    title: 'Google Ads PPC & Social Media Marketing',
+    summary: 'High-intent Search, Shopping & Meta lead-gen funnels.',
+  },
+  {
+    href: '/services/ai-automation',
+    badge: 'Software, SaaS & AI',
+    title: 'AI Business Automation, Mobile Apps & SaaS',
+    summary: 'WhatsApp/CRM lead workflows, RAG assistants & custom software.',
+  },
+];
 
 export function HomeServicesPreview() {
   const { navigateTo } = useSite();
@@ -80,7 +108,7 @@ export function HomeServicesPreview() {
                   <div className="item">
                     <div className="content d-flex align-items-center">
                       <span className="fz-font-md neutral-500">{service.number}</span>
-                      <h4 className="h6 mb-0 hover:text-[#F0460E]">{service.navTitle}</h4>
+                      <h3 className="h6 mb-0 hover:text-[#F0460E]">{service.navTitle}</h3>
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path
                           d="M12.1716 8.77806L8.55964e-06 8.77806L1.47897e-06 6.77807L12.1716 6.77807L6.80761 1.41412L8.22183 -9.53337e-05L16 7.77806L8.22181 15.5562L6.80759 14.142L12.1716 8.77806Z"
@@ -102,7 +130,7 @@ export function HomeServicesPreview() {
           <div className="col-xxl-7 col-lg-8 offset-xxl-1 p-relative">
             <div className="scroll-section vertical-section section">
               <div className="wrapper">
-                <div role="list" className="list">
+                <div className="list">
                   {SERVICES.map((service) => (
                     <div key={service.id} className="item">
                       <div className="container bg-[#F0460E] rounded-[12px] h-100">
@@ -127,11 +155,13 @@ export function HomeServicesPreview() {
                           <div className="col-lg-6 col-md-6 col-12">
                             <div className="px-3 pb-3 p-md-3 ps-md-0 pe-lg-4">
                               <div className="service-card-media rounded-3 overflow-hidden">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <Image
                                   className="service-card-img"
                                   src={service.image}
                                   alt={service.imageAlt}
+                                  width={1536}
+                                  height={1024}
+                                  sizes="(max-width: 767px) 90vw, 460px"
                                 />
                               </div>
                             </div>
@@ -147,22 +177,22 @@ export function HomeServicesPreview() {
         </div>
       </div>
 
-      {/* Specialized Capabilities Quick Strip */}
+      {/* Specialized Capabilities Quick Strip linking to dedicated Service URLs */}
       <div className="container pt-2">
         <div className="row g-4">
-          {EXPANDED_SERVICE_TRACKS.map((track, idx) => (
+          {FEATURED_SERVICE_LINKS.map((track, idx) => (
             <div
-              key={track.id}
+              key={track.href}
               className="col-xl-3 col-md-6 col-12 at_fade_anim"
               data-delay={String(0.1 + idx * 0.08)}
               data-fade-from="bottom"
             >
               <Link
-                href={`/services#${track.id}`}
+                href={track.href}
                 className="orisa-mini-card d-flex flex-column justify-content-between h-100 text-decoration-none"
                 onClick={(e) => {
                   e.preventDefault();
-                  navigateTo(`/services#${track.id}`);
+                  navigateTo(track.href);
                 }}
               >
                 <div>
@@ -170,10 +200,10 @@ export function HomeServicesPreview() {
                     {track.badge}
                   </span>
                   <h3 className="h6 fw-600 mb-2 neutral-900">{track.title}</h3>
-                  <p className="fz-font-md neutral-500 mb-3">{track.highlights[0]}</p>
+                  <p className="fz-font-md neutral-500 mb-3">{track.summary}</p>
                 </div>
                 <span className="fz-font-label text-uppercase fw-600 neutral-900 d-inline-flex align-items-center gap-2">
-                  Read details <ArrowRightDoubleIcon />
+                  Explore service <ArrowRightDoubleIcon />
                 </span>
               </Link>
             </div>

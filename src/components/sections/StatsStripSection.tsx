@@ -1,8 +1,13 @@
-import { STATS_STRIP } from '@/data/marketing-data';
+import { siteConfig } from '@/config/site.config';
 import { OdometerNumber } from '@/components/common/OdometerNumber';
 
 export function StatsStripSection() {
-  const repeatedStats = [...STATS_STRIP, ...STATS_STRIP];
+  const verifiedStats = siteConfig.verifiedStats;
+  if (verifiedStats.length === 0) {
+    return null;
+  }
+
+  const repeatedStats = [...verifiedStats, ...verifiedStats];
 
   return (
     <section className="sec-5-home-3 overflow-hidden">

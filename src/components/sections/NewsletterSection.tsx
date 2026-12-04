@@ -12,7 +12,7 @@ const NEWSLETTER_PERKS = [
 ];
 
 export function NewsletterSection() {
-  const { setActiveModal } = useSite();
+  const { navigateTo } = useSite();
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -81,7 +81,7 @@ export function NewsletterSection() {
             <div className="col-lg-5">
               <div className="orisa-newsletter-card bg-neutral-0 border-100">
                 <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
-                  <span className="orisa-newsletter-card-kicker">Join 18K+ Growth Leaders</span>
+                  <span className="orisa-newsletter-card-kicker">Monthly Growth Briefing</span>
                   <span className="orisa-newsletter-card-tag">Free</span>
                 </div>
 
@@ -143,14 +143,14 @@ export function NewsletterSection() {
                 <p className="orisa-newsletter-legal mb-0 mt-3">
                   By subscribing, you agree to our{' '}
                   <Link
-                    href="/#newsletter"
+                    href="/terms"
                     className="orisa-newsletter-legal-link"
                     onClick={(e) => {
                       e.preventDefault();
-                      setActiveModal({ type: 'legal', title: 'Term & Conditions' });
+                      navigateTo('/terms');
                     }}
                   >
-                    Terms &amp; Conditions
+                    Terms of Service
                   </Link>
                   .
                 </p>

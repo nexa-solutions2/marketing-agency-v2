@@ -1,18 +1,25 @@
 'use client';
 
 import Link from 'next/link';
-import { EXPANDED_SERVICE_TRACKS } from '@/data/marketing-data';
+import Image from 'next/image';
 import { useSite } from '@/components/common/SiteProvider';
 import { BtnCircleArrowIcon } from '@/components/icons/OrisaIcons';
 
 const CTA_HIGHLIGHTS = [
-  { value: '4.2x', label: 'Avg. Paid ROAS' },
   { value: '24h', label: 'Audit Turnaround' },
   { value: '100%', label: 'Custom Roadmap' },
+  { value: '0', label: 'Lock-In Contracts' },
+];
+
+const QUICK_SERVICE_LINKS = [
+  { label: 'SEO Services', href: '/services/seo-services' },
+  { label: 'Website Development', href: '/services/website-development' },
+  { label: 'Google Ads & PPC', href: '/services/google-ads-ppc' },
+  { label: 'AI Automation', href: '/services/ai-automation' },
 ];
 
 export function GrowthAuditCtaSection() {
-  const { setActiveModal, navigateTo } = useSite();
+  const { navigateTo } = useSite();
 
   return (
     <section
@@ -21,7 +28,6 @@ export function GrowthAuditCtaSection() {
     >
       <div className="container">
         <div className="orisa-light-cta-shell">
-          {/* Premium Hex Mesh SVG Background */}
           <svg
             aria-hidden="true"
             className="orisa-light-cta-mesh pointer-events-none absolute inset-0 w-full h-full opacity-[0.15]"
@@ -44,7 +50,6 @@ export function GrowthAuditCtaSection() {
             <rect width="100%" height="100%" fill="url(#cbModernHexMesh)" />
           </svg>
 
-          {/* Soft Ambient Light Glows */}
           <div className="orisa-light-cta-glow" aria-hidden="true" />
           <div className="orisa-light-cta-glow-secondary" aria-hidden="true" />
 
@@ -52,7 +57,7 @@ export function GrowthAuditCtaSection() {
             <div className="col-lg-6 me-auto">
               <div className="orisa-cta-eyebrow mb-3">
                 <span className="orisa-cta-eyebrow-dot" aria-hidden="true" />
-                <span>Free Strategy &amp; Growth Audit</span>
+                <span>Free SEO &amp; Conversion Audit</span>
               </div>
 
               <h2 className="orisa-light-cta-title reveal-text mb-3 neutral-900">
@@ -61,21 +66,21 @@ export function GrowthAuditCtaSection() {
               </h2>
 
               <p className="orisa-light-cta-copy neutral-500 mb-4">
-                Let’s build a strategy that attracts high-intent customers, automates operations, and turns digital growth into measurable revenue.
+                Get a practical breakdown of your technical SEO gaps, Core Web Vitals, Google Business Profile visibility, and landing page conversion leaks.
               </p>
 
               <div className="d-flex flex-wrap align-items-center gap-2 mb-4">
-                {EXPANDED_SERVICE_TRACKS.map((track) => (
+                {QUICK_SERVICE_LINKS.map((item) => (
                   <Link
-                    key={track.id}
-                    href={`/services#${track.id}`}
+                    key={item.href}
+                    href={item.href}
                     className="orisa-city-chip text-decoration-none"
                     onClick={(e) => {
                       e.preventDefault();
-                      navigateTo(`/services#${track.id}`);
+                      navigateTo(item.href);
                     }}
                   >
-                    {track.badge}
+                    {item.label}
                   </Link>
                 ))}
               </div>
@@ -87,33 +92,42 @@ export function GrowthAuditCtaSection() {
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <button
-                    type="button"
-                    className="at-btn-circle border-0"
-                    aria-label="Request a free growth audit"
-                    onClick={() => setActiveModal({ type: 'audit', source: 'Growth Audit CTA' })}
+                  <Link
+                    href="/free-seo-audit"
+                    className="at-btn-circle"
+                    aria-label="Request a free SEO audit"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/free-seo-audit');
+                    }}
                   >
                     <BtnCircleArrowIcon />
-                  </button>
-                  <button
-                    type="button"
-                    className="at-btn z-index-1 border-0"
-                    onClick={() => setActiveModal({ type: 'audit', source: 'Growth Audit CTA' })}
+                  </Link>
+                  <Link
+                    href="/free-seo-audit"
+                    className="at-btn z-index-1"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/free-seo-audit');
+                    }}
                   >
-                    Get Your Free Growth Audit
-                  </button>
-                  <button
-                    type="button"
-                    className="at-btn-circle border-0"
-                    aria-label="Request a free growth audit"
-                    onClick={() => setActiveModal({ type: 'audit', source: 'Growth Audit CTA' })}
+                    Get Your Free SEO Audit
+                  </Link>
+                  <Link
+                    href="/free-seo-audit"
+                    className="at-btn-circle"
+                    aria-label="Request a free SEO audit"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/free-seo-audit');
+                    }}
                   >
                     <BtnCircleArrowIcon />
-                  </button>
+                  </Link>
                 </div>
 
                 <span className="orisa-cta-reassurance fz-font-label neutral-500">
-                  No lock-in · Reply within 1 business day
+                  Manual review · Reply within 1 business day
                 </span>
               </div>
 
@@ -130,11 +144,13 @@ export function GrowthAuditCtaSection() {
             <div className="col-lg-6 col-xl-5">
               <div className="orisa-light-cta-media-frame">
                 <div className="p-relative rounded-4 overflow-hidden orisa-light-cta-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="img-cover w-100 d-block"
+                  <Image
+                    className="img-cover w-100 d-block h-auto"
                     src="/assets/imgs/pages/Polished_Marketing_Analytics_Dashboard.png"
-                    alt="Growth audit strategy session"
+                    alt="Technical SEO and analytics audit dashboard preview"
+                    width={1254}
+                    height={1254}
+                    sizes="(max-width: 991px) 92vw, 480px"
                   />
                   <div className="p-absolute bottom-0 start-0 m-3 m-sm-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -142,13 +158,16 @@ export function GrowthAuditCtaSection() {
                       src="/assets/imgs/template/logo/favicon-md.webp"
                       alt="Nexa emblem"
                       className="orisa-cta-emblem"
+                      width={44}
+                      height={44}
+                      loading="lazy"
                     />
                   </div>
                   <div className="orisa-cta-floating-pill">
                     <span className="orisa-cta-floating-dot" aria-hidden="true" />
                     <div>
-                      <span className="orisa-cta-floating-val">+120% ROI</span>
-                      <span className="orisa-cta-floating-lbl">Verified Client Lift</span>
+                      <span className="orisa-cta-floating-val">SEO + CRO</span>
+                      <span className="orisa-cta-floating-lbl">Actionable Checklist</span>
                     </div>
                   </div>
                 </div>

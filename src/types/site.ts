@@ -60,6 +60,7 @@ export interface FaqItem {
 
 export interface CaseStudyItem {
   id: string;
+  slug?: string;
   title: string;
   category: string;
   metric: string;
@@ -92,6 +93,7 @@ export interface BlogArticleItem {
   title: string;
   author: string;
   date: string;
+  isoDate?: string;
   readTime: string;
   image: string;
   excerpt: string;
@@ -133,3 +135,142 @@ export type ActiveModalState =
   | { type: 'team'; item: TeamMemberItem }
   | { type: 'legal'; title: 'Term & Conditions' | 'Privacy Policy' | 'Terms of Use' | 'Refund Policy' }
   | null;
+
+export interface ServiceProblemItem {
+  title: string;
+  description: string;
+}
+
+export interface ServiceIncludedItem {
+  title: string;
+  description: string;
+  bullets: string[];
+}
+
+export interface ServiceProcessStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceDeliverablePhase {
+  phase: string;
+  timeframe: string;
+  items: string[];
+}
+
+export interface ServiceAudienceItem {
+  segment: string;
+  fit: string;
+  outcome: string;
+}
+
+export interface ServiceDetailData {
+  slug: string;
+  navLabel: string;
+  badge: string;
+  primaryKeyword: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  valueProposition: string;
+  introParagraphs: string[];
+  heroImage: string;
+  heroImageAlt: string;
+  serviceType: string;
+  startingPriceRef: string;
+  problemsHeading: string;
+  problemsIntro: string;
+  problems: ServiceProblemItem[];
+  includedHeading: string;
+  includedIntro: string;
+  included: ServiceIncludedItem[];
+  processHeading: string;
+  processIntro: string;
+  process: ServiceProcessStep[];
+  timelineHeading: string;
+  timelineIntro: string;
+  timeline: ServiceDeliverablePhase[];
+  audienceHeading: string;
+  audienceIntro: string;
+  audiences: ServiceAudienceItem[];
+  resultsHeading: string;
+  trackedMetrics: string[];
+  faqs: FaqItem[];
+  relatedServiceSlugs: string[];
+  relatedCitySlugs: Array<{ label: string; href: string }>;
+}
+
+export interface CityIndustryItem {
+  sector: string;
+  localContext: string;
+  recommendedPlay: string;
+}
+
+export interface CityChallengeItem {
+  title: string;
+  detail: string;
+}
+
+export interface CityServiceOffering {
+  title: string;
+  description: string;
+  serviceSlug: string;
+}
+
+export interface CityPageData {
+  slug: string;
+  city: string;
+  region: string;
+  badge: string;
+  primaryKeyword: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  introLead: string;
+  localIntroParagraphs: string[];
+  marketSnapshotHeading: string;
+  marketSnapshotBody: string;
+  industriesHeading: string;
+  industriesIntro: string;
+  industries: CityIndustryItem[];
+  challengesHeading: string;
+  challengesIntro: string;
+  challenges: CityChallengeItem[];
+  servicesHeading: string;
+  servicesIntro: string;
+  servicesOffered: CityServiceOffering[];
+  localProofNote: string;
+  mapLabel: string;
+  mapCoordinatesHint: string;
+  faqs: FaqItem[];
+  relatedCities: Array<{ label: string; href: string }>;
+}
+
+export interface BlogSectionBlock {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface BlogPostDetail {
+  slug: string;
+  category: string;
+  categorySlug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  author: string;
+  date: string;
+  isoDate: string;
+  readTime: string;
+  image: string;
+  excerpt: string;
+  keyTakeaways: string[];
+  sections: BlogSectionBlock[];
+  faqs: FaqItem[];
+  internalLinks: Array<{ label: string; href: string }>;
+  relatedSlugs: string[];
+  tags: string[];
+}

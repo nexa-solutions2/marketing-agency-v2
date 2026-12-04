@@ -21,9 +21,18 @@ import { OffcanvasSidebar } from '@/components/layout/OffcanvasSidebar';
 import { OffcanvasFullMenu } from '@/components/layout/OffcanvasFullMenu';
 import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
+import { DesktopStickyCta } from '@/components/layout/DesktopStickyCta';
+import { MobileStickyActions } from '@/components/layout/MobileStickyActions';
 import { SiteModals } from '@/components/modals/SiteModals';
 
-import { ALL_CITY_SEO_KEYWORDS, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/common/JsonLd';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -35,45 +44,33 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
+    default: 'Nexa | Digital Marketing, SEO & Web Agency India',
     template: '%s | Nexa',
   },
   description:
-    'Nexa is a performance marketing, local & technical SEO, custom website & ecommerce development, and AI automation agency serving Delhi, Noida, Mumbai, Aligarh, and global growth brands.',
-  keywords: [
-    'Performance Marketing Agency',
-    'Paid Media',
-    'SEO Growth',
-    'Conversion Rate Optimization',
-    'Marketing Automation',
-    'Analytics & Attribution',
-    'Website Development',
-    'Ecommerce Development',
-    'AI Automation',
-    ...ALL_CITY_SEO_KEYWORDS,
-  ],
+    'Nexa delivers SEO, Google Ads, custom websites, ecommerce & AI automation for businesses in Aligarh, Noida, Delhi & Mumbai.',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     url: SITE_URL,
-    siteName: 'Nexa',
-    title: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
+    siteName: SITE_NAME,
+    title: 'Nexa | Digital Marketing, SEO & Web Agency India',
     description:
-      'Data-driven digital marketing, SEO, custom website & ecommerce development, and AI automation for startups and small businesses.',
+      'SEO, Google Ads, website & ecommerce development, and AI automation for small businesses and startups across India.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Nexa Performance Marketing & Digital Engineering Agency',
+        alt: 'Nexa Digital Marketing, SEO & Web Development Agency India',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
+    title: 'Nexa | Digital Marketing, SEO & Web Agency India',
     description:
-      'Data-driven digital marketing, SEO, custom website & ecommerce development, and AI automation for startups and small businesses.',
+      'SEO, Google Ads, website & ecommerce development, and AI automation for small businesses and startups across India.',
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
@@ -92,8 +89,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-bs-theme="light" className={dmSans.variable} suppressHydrationWarning>
+    <html lang="en-IN" data-bs-theme="light" className={dmSans.variable} suppressHydrationWarning>
       <body className={`${dmSans.className} at-magic-cursor`}>
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -114,6 +112,8 @@ export default function RootLayout({
             </div>
           </div>
           <BackToTop />
+          <DesktopStickyCta />
+          <MobileStickyActions />
           <SiteModals />
           <ScrollAnimations />
         </SiteProvider>

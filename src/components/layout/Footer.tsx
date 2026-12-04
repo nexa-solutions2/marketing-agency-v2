@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { getWhatsAppHref, siteConfig } from '@/config/site.config';
 import { useSite } from '@/components/common/SiteProvider';
 import { IsometricShapesIcon, SocialIconsList } from '@/components/icons/OrisaIcons';
 
 export function Footer() {
-  const { navigateTo, setActiveModal } = useSite();
+  const { navigateTo } = useSite();
 
   return (
     <footer id="contact" className="orisa-footer-root">
@@ -23,12 +24,13 @@ export function Footer() {
                       navigateTo('/');
                     }}
                   >
-                    Nexa<sup className="orisa-footer-reg theme-primary fw-500">®</sup>
+                    {siteConfig.name}
+                    <sup className="orisa-footer-reg theme-primary fw-500">®</sup>
                   </Link>
                 </h2>
               </div>
               <p className="fz-font-md neutral-500 mt-3 mb-0">
-                Performance Marketing, SEO, Web Engineering &amp; AI Business Automation.
+                SEO, Google Ads, Website &amp; Ecommerce Development, and AI Business Automation across Aligarh, Noida, Delhi &amp; Mumbai.
               </p>
               <div className="alt-footer-social-item white-mode pt-4">
                 <SocialIconsList variant="footer" />
@@ -39,29 +41,48 @@ export function Footer() {
               <div className="d-flex flex-wrap align-items-end gap-3 gap-md-4 mb-lg-5 mb-2">
                 <div className="footer-3-hours neutral-900">
                   <span className="d-block fz-font-md neutral-500">Mo - Sa</span>
-                  <p className="h5 fw-500 neutral-900 mb-0">9am - 5pm</p>
+                  <p className="h5 fw-500 neutral-900 mb-0">10am - 7pm</p>
                 </div>
-                <button
-                  type="button"
-                  className="sale-off text-white border-0"
-                  onClick={() => setActiveModal({ type: 'audit', source: 'GET 20% OFF Badge' })}
+                <Link
+                  href="/free-seo-audit"
+                  className="sale-off text-white text-decoration-none border-0"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/free-seo-audit');
+                  }}
                 >
-                  GET 20% OFF
-                </button>
+                  FREE SEO AUDIT
+                </Link>
               </div>
             </div>
 
             <div className="col-lg-3 col-md-6 col-12 me-auto">
               <div className="d-flex flex-column gap-3">
                 <span className="d-block fz-font-label neutral-500 fw-600 text-uppercase">GET IN TOUCH</span>
-                <p className="h6 neutral-900 mb-2 fw-medium">
-                  <a href="tel:+2125557398" className="neutral-900 text-decoration-none hover:text-[#F0460E]">
-                    +212-555-7398
+                <p className="h6 neutral-900 mb-1 fw-medium">
+                  <a
+                    href={`tel:${siteConfig.phoneTel}`}
+                    className="neutral-900 text-decoration-none hover:text-[#F0460E]"
+                  >
+                    {siteConfig.phoneDisplay}
                   </a>
                 </p>
-                <p className="h6 neutral-900 mb-2">
-                  <a href="mailto:hello@nexa.agency" className="neutral-900 text-decoration-none hover:text-[#F0460E]">
-                    hello@nexa.agency
+                <p className="h6 neutral-900 mb-1">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="neutral-900 text-decoration-none hover:text-[#F0460E]"
+                  >
+                    {siteConfig.email}
+                  </a>
+                </p>
+                <p className="fz-font-md mb-0">
+                  <a
+                    href={getWhatsAppHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="theme-primary fw-600 text-decoration-none"
+                  >
+                    WhatsApp Consultation →
                   </a>
                 </p>
               </div>
@@ -76,8 +97,7 @@ export function Footer() {
                       navigateTo('/contact');
                     }}
                   >
-                    245 Fifth Avenue, Suite 1800 <br />
-                    New York, NY 10016, USA
+                    {siteConfig.address.formatted}
                   </Link>
                 </p>
               </div>
@@ -89,58 +109,28 @@ export function Footer() {
                 <div className="alt-footer-link-item col-6">
                   <ul>
                     <li className="mb-15">
-                      <Link
-                        href="/"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/');
-                        }}
-                      >
+                      <Link href="/" onClick={(e) => { e.preventDefault(); navigateTo('/'); }}>
                         Home
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/services"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/services');
-                        }}
-                      >
+                      <Link href="/services" onClick={(e) => { e.preventDefault(); navigateTo('/services'); }}>
                         Services
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/work"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/work');
-                        }}
-                      >
-                        Work
+                      <Link href="/pricing" onClick={(e) => { e.preventDefault(); navigateTo('/pricing'); }}>
+                        Pricing
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/about"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/about');
-                        }}
-                      >
+                      <Link href="/work" onClick={(e) => { e.preventDefault(); navigateTo('/work'); }}>
+                        Case Studies
+                      </Link>
+                    </li>
+                    <li className="mb-15">
+                      <Link href="/about" onClick={(e) => { e.preventDefault(); navigateTo('/about'); }}>
                         About
-                      </Link>
-                    </li>
-                    <li className="mb-15">
-                      <Link
-                        href="/contact"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/contact');
-                        }}
-                      >
-                        Contact
                       </Link>
                     </li>
                   </ul>
@@ -148,58 +138,23 @@ export function Footer() {
                 <div className="alt-footer-link-item col-6">
                   <ul>
                     <li className="mb-15">
-                      <Link
-                        href="/about#process"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/about#process');
-                        }}
-                      >
-                        Process
+                      <Link href="/free-seo-audit" onClick={(e) => { e.preventDefault(); navigateTo('/free-seo-audit'); }}>
+                        Free SEO Audit
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/about#team"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/about#team');
-                        }}
-                      >
-                        Team
-                      </Link>
-                    </li>
-                    <li className="mb-15">
-                      <Link
-                        href="/blog"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/blog');
-                        }}
-                      >
+                      <Link href="/blog" onClick={(e) => { e.preventDefault(); navigateTo('/blog'); }}>
                         Blog
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/contact#faqs"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('/contact#faqs');
-                        }}
-                      >
+                      <Link href="/faq" onClick={(e) => { e.preventDefault(); navigateTo('/faq'); }}>
                         FAQs
                       </Link>
                     </li>
                     <li className="mb-15">
-                      <Link
-                        href="/contact"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setActiveModal({ type: 'audit', source: 'Footer Growth Audit' });
-                        }}
-                      >
-                        Growth Audit
+                      <Link href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('/contact'); }}>
+                        Contact
                       </Link>
                     </li>
                   </ul>
@@ -217,18 +172,62 @@ export function Footer() {
             <div className="row align-items-end">
               <div className="col-12">
                 <div className="at-footer-widget alt-footer-link-item-wrap border-top-opacity pt-4">
+                  <div className="alt-footer-link-item mb-3">
+                    <ul className="d-flex flex-wrap align-items-center justify-content-center gap-2 gap-md-4 mb-0">
+                      <li>
+                        <span className="fz-font-label text-uppercase fw-600 neutral-500">Cities:</span>
+                      </li>
+                      <li>
+                        <Link href="/digital-marketing-agency-aligarh" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/digital-marketing-agency-aligarh'); }}>
+                          Aligarh Digital Marketing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/seo-services-aligarh" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/seo-services-aligarh'); }}>
+                          SEO Aligarh
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/website-development-aligarh" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/website-development-aligarh'); }}>
+                          Web Dev Aligarh
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/digital-marketing-agency-noida" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/digital-marketing-agency-noida'); }}>
+                          Noida Digital Marketing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/website-development-noida" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/website-development-noida'); }}>
+                          Web Dev Noida
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/digital-marketing-agency-delhi" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/digital-marketing-agency-delhi'); }}>
+                          Delhi Digital Marketing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/digital-marketing-agency-mumbai" className="fz-font-md neutral-500" onClick={(e) => { e.preventDefault(); navigateTo('/digital-marketing-agency-mumbai'); }}>
+                          Mumbai Digital Marketing
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
                   <div className="alt-footer-link-item">
                     <ul className="orisa-footer-legal-list d-flex flex-wrap align-items-center justify-content-between text-center gap-2 gap-md-3">
                       <li>
-                        <span className="fz-font-md neutral-500">Nexa Solutions © {new Date().getFullYear()}</span>
+                        <span className="fz-font-md neutral-500">
+                          {siteConfig.legalName} © {new Date().getFullYear()}
+                        </span>
                       </li>
                       <li>
                         <Link
-                          href="/contact"
+                          href="/privacy-policy"
                           className="fz-font-md neutral-500"
                           onClick={(e) => {
                             e.preventDefault();
-                            setActiveModal({ type: 'legal', title: 'Privacy Policy' });
+                            navigateTo('/privacy-policy');
                           }}
                         >
                           Privacy Policy
@@ -236,23 +235,23 @@ export function Footer() {
                       </li>
                       <li>
                         <Link
-                          href="/contact"
+                          href="/terms"
                           className="fz-font-md neutral-500"
                           onClick={(e) => {
                             e.preventDefault();
-                            setActiveModal({ type: 'legal', title: 'Terms of Use' });
+                            navigateTo('/terms');
                           }}
                         >
-                          Terms of Use
+                          Terms of Service
                         </Link>
                       </li>
                       <li>
                         <Link
-                          href="/contact"
+                          href="/refund-policy"
                           className="fz-font-md neutral-500"
                           onClick={(e) => {
                             e.preventDefault();
-                            setActiveModal({ type: 'legal', title: 'Refund Policy' });
+                            navigateTo('/refund-policy');
                           }}
                         >
                           Refund Policy

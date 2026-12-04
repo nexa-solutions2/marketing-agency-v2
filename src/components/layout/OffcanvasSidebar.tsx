@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/config/site.config';
 import { HEADER_MENU_ITEMS, OFFCANVAS_AVATARS } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import { SocialIconsList } from '@/components/icons/OrisaIcons';
@@ -31,9 +32,12 @@ export function OffcanvasSidebar() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="invert-0"
-                  style={{ width: '30px' }}
+                  width={30}
+                  height={30}
+                  style={{ width: '30px', height: '30px' }}
                   src="/assets/imgs/template/logo/favicon.svg"
-                  alt="Nexa"
+                  alt=""
+                  aria-hidden="true"
                 />
                 <p className="h6 fw-700 fz-24 mb-0">Nexa</p>
               </Link>
@@ -83,24 +87,53 @@ export function OffcanvasSidebar() {
                       </Link>
                       {hasChildren && (
                         <>
-                          <ul
+                          <div
                             className="at-submenu submenu"
                             style={{ display: isActive ? 'block' : 'none' }}
                           >
-                            {flatItems.map((item, idx) => (
-                              <li key={`${menu.label}-${item.label}-${idx}`}>
-                                <Link
-                                  href={item.href}
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    handleNavAction(item);
-                                  }}
-                                >
-                                  {item.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                            {menu.columns ? (
+                              <div className="orisa-mobile-megamenu">
+                                {menu.columns.map((col) => (
+                                  <div key={col.title} className="orisa-mobile-megamenu-group">
+                                    <span className="orisa-mobile-megamenu-title">
+                                      {col.title}
+                                    </span>
+                                    <ul>
+                                      {col.items.map((item, idx) => (
+                                        <li key={`${menu.label}-${col.title}-${item.label}-${idx}`}>
+                                          <Link
+                                            href={item.href}
+                                            onClick={(e) => {
+                                              e.preventDefault();
+                                              handleNavAction(item);
+                                            }}
+                                          >
+                                            {item.label}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <ul>
+                                {flatItems.map((item, idx) => (
+                                  <li key={`${menu.label}-${item.label}-${idx}`}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleNavAction(item);
+                                      }}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                           <button
                             type="button"
                             className="at-menu-close"
@@ -133,13 +166,13 @@ export function OffcanvasSidebar() {
             <h4 className="h5 at-offcanvas-title sm">Get in touch</h4>
             <ul>
               <li>
-                <a className="fz-font-lg" href="tel:2125557398">
-                  (212) 555-7398
+                <a className="fz-font-lg" href={`tel:${siteConfig.phoneTel}`}>
+                  {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a className="fz-font-lg" href="mailto:hello@nexa.agency">
-                  hello@nexa.agency
+                <a className="fz-font-lg" href={`mailto:${siteConfig.email}`}>
+                  {siteConfig.email}
                 </a>
               </li>
               <li>
@@ -152,8 +185,7 @@ export function OffcanvasSidebar() {
                     navigateTo('/contact');
                   }}
                 >
-                  245 Fifth Avenue, Suite 1800 <br />
-                  New York, NY 10016, USA
+                  {siteConfig.address.formatted}
                 </Link>
               </li>
             </ul>

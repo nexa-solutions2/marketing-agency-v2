@@ -1,8 +1,12 @@
+import Image from 'next/image';
+import { siteConfig } from '@/config/site.config';
 import { BRAND_TILES, BRAND_TILES_AFTER_REVENUE } from '@/data/marketing-data';
 import { RippleImage } from '@/components/common/RippleImage';
 import { OdometerNumber } from '@/components/common/OdometerNumber';
 
 export function TrustedBrandsSection() {
+  const primaryStat = siteConfig.verifiedStats[0];
+
   return (
     <section id="brands" className="sec-3-home-3 pt-80 pb-80 bg-neutral-50 lg:px-10">
       <div className="container">
@@ -15,6 +19,8 @@ export function TrustedBrandsSection() {
                   alt="Digital marketing growth analytics on laptop"
                   className="img-left ripple-image ripples"
                   imgClassName="w-100 h-100 object-fit-cover"
+                  width={690}
+                  height={1166}
                 />
               </div>
               <div className="col-xxl-7 col-lg-12 col-md-7 col-12">
@@ -26,13 +32,16 @@ export function TrustedBrandsSection() {
                         fill="currentColor"
                       />
                     </svg>
-                    <h2 className="h4 reveal-text">Trusted by fast-growing brands worldwide</h2>
+                    <h2 className="h4 reveal-text">Platforms &amp; growth tools we engineer on</h2>
                   </div>
                   <div className="img-right">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src="/assets/imgs/Trusted_sec/02_digital_marketing_agency_team.png"
                       alt="Digital marketing agency team collaborating"
+                      width={1088}
+                      height={738}
+                      sizes="(max-width: 991px) 94vw, 380px"
+                      className="w-100 h-auto"
                     />
                   </div>
                 </div>
@@ -58,8 +67,11 @@ export function TrustedBrandsSection() {
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               decoding="async"
+                              loading="lazy"
+                              width={120}
+                              height={48}
                               src={slide.src}
-                              alt={slide.name ?? `Partner brand ${slide.logo}`}
+                              alt={slide.name ?? `Platform ${slide.logo}`}
                             />
                           </span>
                         ))}
@@ -68,12 +80,27 @@ export function TrustedBrandsSection() {
                   ))}
 
                   <div className="at-brand-revenue flex-grow-1 text-center d-flex flex-column justify-content-center align-items-center ms-lg-5">
-                    <h2 className="mb-0">
-                      <OdometerNumber prefix="$" count="850" suffix="M+" />
-                    </h2>
-                    <p className="fz-font-lg text-center text-lg-start mb-0">
-                      in total revenue generated <br /> for clients
-                    </p>
+                    {primaryStat ? (
+                      <>
+                        <h2 className="mb-0">
+                          <OdometerNumber
+                            prefix={primaryStat.prefix}
+                            count={primaryStat.count}
+                            suffix={primaryStat.suffix}
+                          />
+                        </h2>
+                        <p className="fz-font-lg text-center text-lg-start mb-0">
+                          {primaryStat.label}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h2 className="h4 fw-700 mb-1 neutral-900">Full-Stack Growth</h2>
+                        <p className="fz-font-md text-center mb-0 neutral-500">
+                          Search · Paid Media · Commerce · AI
+                        </p>
+                      </>
+                    )}
                   </div>
 
                   {BRAND_TILES_AFTER_REVENUE.map((tile, idx) => (
@@ -90,8 +117,11 @@ export function TrustedBrandsSection() {
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               decoding="async"
+                              loading="lazy"
+                              width={120}
+                              height={48}
                               src={slide.src}
-                              alt={slide.name ?? `Partner brand ${slide.logo}`}
+                              alt={slide.name ?? `Platform ${slide.logo}`}
                             />
                           </span>
                         ))}

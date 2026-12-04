@@ -12,12 +12,15 @@ export default function NotFound() {
             </span>
             <h1 className="fz-ds-1 fw-900 lh-1 mb-4">Page Not Found</h1>
             <p className="fz-font-xl neutral-500 mb-4">
-              The page you are looking for does not exist or has moved. Explore our digital marketing, SEO, web development, and AI automation pages below.
+              The page you are looking for does not exist or has moved. Explore our SEO, website development, digital marketing, and city pages below.
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-2 mb-5">
-              <Link className="orisa-pill-link text-decoration-none" href="/services">Services</Link>
-              <Link className="orisa-pill-link text-decoration-none" href="/work">Work</Link>
-              <Link className="orisa-pill-link text-decoration-none" href="/about">About</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/services">All Services</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/services/seo-services">SEO Services India</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/services/website-development">Website Development</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/pricing">Pricing</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/free-seo-audit">Free SEO Audit</Link>
+              <Link className="orisa-pill-link text-decoration-none" href="/work">Case Studies</Link>
               <Link className="orisa-pill-link text-decoration-none" href="/blog">Blog</Link>
               <Link className="orisa-pill-link text-decoration-none" href="/contact">Contact</Link>
             </div>

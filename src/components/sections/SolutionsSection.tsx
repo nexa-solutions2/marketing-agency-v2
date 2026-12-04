@@ -1,14 +1,25 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { siteConfig } from '@/config/site.config';
 import { SOLUTION_PILLARS } from '@/data/marketing-data';
 import { ArrowRightDoubleIcon } from '@/components/icons/OrisaIcons';
 
 export function SolutionsSection() {
+  const testimonial = siteConfig.featuredTestimonial;
+
   return (
     <section id="solutions" className="home-3-section-7 pt-60 pb-80 p-relative lg:px-10">
       <div className="container">
         <div className="row g-4 align-items-center">
           <div className="col-lg-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/imgs/pages/OUR_APPROACH.png" alt="Nexa digital growth solutions" className="rounded-4 w-100" />
+            <Image
+              src="/assets/imgs/pages/OUR_APPROACH.png"
+              alt="Nexa digital growth and SEO engineering solutions"
+              className="rounded-4 w-100 h-auto"
+              width={1254}
+              height={1254}
+              sizes="(max-width: 991px) 94vw, 580px"
+            />
           </div>
           <div className="col-lg-5 mx-auto">
             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
@@ -53,21 +64,37 @@ export function SolutionsSection() {
               </div>
             </div>
 
-            <div className="testimonial-author d-flex align-items-start mb-0 gap-4">
-              <div>
-                <div className="testimonial-left-img size-50 rounded-3 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/assets/imgs/home/home_02.png" alt="Hannah Lee" />
+            {testimonial ? (
+              <div className="testimonial-author d-flex align-items-start mb-0 gap-4">
+                {testimonial.image && (
+                  <div>
+                    <div className="testimonial-left-img size-50 rounded-3 overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={testimonial.image} alt={testimonial.author} width={50} height={50} loading="lazy" />
+                    </div>
+                  </div>
+                )}
+                <div className="testimonial-content">
+                  <p className="fz-xl neutral-900 fw-400">&ldquo;{testimonial.quote}&rdquo;</p>
+                  <span className="h6 testimonial-content-author-name fw-600 mb-0 fz-font-md">{testimonial.author}</span>
+                  <p className="testimonial-content-author-position m-0 fz-font-label">{testimonial.role}</p>
                 </div>
               </div>
-              <div className="testimonial-content">
-                <p className="fz-xl neutral-900 fw-400">
-                  “Nexa completely transformed how we present our brand online. Their strategic mindset and attention to detail resulted in a digital experience that feels both refined and high-performing.”
+            ) : (
+              <div className="bg-neutral-50 border-100 rounded-4 p-4">
+                <p className="fz-font-md neutral-750 mb-3" style={{ lineHeight: 1.6 }}>
+                  Every engagement starts with clean technical foundations, transparent monthly deliverables, and direct communication with the engineers and marketers building your growth system.
                 </p>
-                <span className="h6 testimonial-content-author-name fw-600 mb-0 fz-font-md">Hannah Lee</span>
-                <p className="testimonial-content-author-position m-0 fz-font-label">Creative Director</p>
+                <div className="d-flex flex-wrap gap-3">
+                  <Link href="/pricing" className="fz-font-label fw-700 text-uppercase theme-primary text-decoration-none">
+                    View Transparent Pricing →
+                  </Link>
+                  <Link href="/free-seo-audit" className="fz-font-label fw-700 text-uppercase neutral-900 text-decoration-none">
+                    Book Free SEO Audit →
+                  </Link>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

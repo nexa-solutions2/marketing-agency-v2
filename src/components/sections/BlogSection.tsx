@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { BLOG_ARTICLES } from '@/data/marketing-data';
+import Image from 'next/image';
+import { ALL_BLOG_POSTS } from '@/data/blog';
 import { useSite } from '@/components/common/SiteProvider';
 import { ArrowRightDoubleIcon } from '@/components/icons/OrisaIcons';
 
 export function BlogSection() {
-  const { setActiveModal, navigateTo, scrollToSection } = useSite();
-  const featuredArticles = BLOG_ARTICLES.slice(0, 6);
+  const { navigateTo, scrollToSection } = useSite();
+  const featuredArticles = ALL_BLOG_POSTS.slice(0, 6);
 
   return (
     <section id="blog" className="home-3-section-11 overflow-hidden pb-60 lg:px-10">
@@ -45,56 +46,63 @@ export function BlogSection() {
           <div className="col-xxl-6 col-lg-7 p-relative">
             <div className="scroll-section vertical-section section">
               <div className="wrapper">
-                <div role="list" className="list">
-                  {featuredArticles.map((article) => (
-                    <div key={article.id} className="item">
-                      <article className="blog-card-2 bg-neutral-0 py-5">
-                        <div className="blog-card-2__left flex-grow-1">
-                          <span className="blog-card-2__category">{article.category}</span>
-                          <h3 className="h6 blog-card-2__title">
-                            <a
-                              href={`#${article.id}`}
-                              className="blog-card-2__title-link"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                setActiveModal({ type: 'article', item: article });
-                              }}
-                            >
-                              {article.title}
-                            </a>
-                          </h3>
-                          <p className="blog-card-2__meta">
-                            <span className="blog-card-2__meta-text">By </span>
+                <div className="list">
+                  {featuredArticles.map((article) => {
+                    const postHref = `/blog/${article.slug}`;
+                    return (
+                      <div key={article.slug} className="item">
+                        <article className="blog-card-2 bg-neutral-0 py-5">
+                          <div className="blog-card-2__left flex-grow-1">
                             <Link
-                              href="/about#team"
-                              className="blog-card-2__author"
+                              href={`/blog/category/${article.categorySlug}`}
+                              className="blog-card-2__category text-decoration-none"
                               onClick={(e) => {
                                 e.preventDefault();
-                                navigateTo('/about#team');
+                                navigateTo(`/blog/category/${article.categorySlug}`);
                               }}
                             >
-                              {article.author}
+                              {article.category}
                             </Link>
-                            <span className="blog-card-2__meta-text"> – {article.date}</span>
-                          </p>
-                        </div>
-                        <div className="blog-card-2__thumb hover-effect-1">
-                          <a
-                            href={`#${article.id}`}
-                            className="blog-card-2__img-link"
-                            aria-label={`Read ${article.title}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              setActiveModal({ type: 'article', item: article });
-                            }}
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={article.image} className="blog-card-2__img" alt={article.title} />
-                          </a>
-                        </div>
-                      </article>
-                    </div>
-                  ))}
+                            <h3 className="h6 blog-card-2__title">
+                              <Link
+                                href={postHref}
+                                className="blog-card-2__title-link"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigateTo(postHref);
+                                }}
+                              >
+                                {article.title}
+                              </Link>
+                            </h3>
+                            <p className="blog-card-2__meta">
+                              <span className="blog-card-2__meta-text">{article.author} – {article.date}</span>
+                            </p>
+                          </div>
+                          <div className="blog-card-2__thumb hover-effect-1">
+                            <Link
+                              href={postHref}
+                              className="blog-card-2__img-link"
+                              aria-label={`Read ${article.title}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navigateTo(postHref);
+                              }}
+                            >
+                              <Image
+                                src={article.image}
+                                className="blog-card-2__img"
+                                alt={article.title}
+                                width={400}
+                                height={280}
+                                sizes="(max-width: 767px) 90vw, 240px"
+                              />
+                            </Link>
+                          </div>
+                        </article>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

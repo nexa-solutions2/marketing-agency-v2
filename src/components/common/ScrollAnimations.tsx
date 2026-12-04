@@ -17,13 +17,15 @@ export function ScrollAnimations() {
 
     let cancelled = false;
     const cleanups: Array<() => void> = [];
+    const isDesktopViewport = window.innerWidth >= 992;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const ctx = gsap.context(() => {
-      // 1. ScrollSmoother
+      // 1. ScrollSmoother (desktop only — native touch scroll on mobile avoids main-thread layout thrashing)
       const smoothWrapper = document.getElementById('smooth-wrapper');
       const smoothContent = document.getElementById('smooth-content');
       let smoother: ScrollSmoother | undefined;
-      if (smoothWrapper && smoothContent) {
+      if (isDesktopViewport && smoothWrapper && smoothContent) {
         smoother = ScrollSmoother.create({
           smooth: 1.05,
           effects: true,
@@ -32,31 +34,25 @@ export function ScrollAnimations() {
         });
       }
 
-      // 2. Reveal Text (SplitText)
+      // 2. Reveal Text (SplitText) — desktop only and skip above-the-fold hero headings for instant LCP
       const splitInstances: SplitText[] = [];
-      document.querySelectorAll<HTMLElement>('.reveal-text').forEach((el) => {
-        const useLines = el.classList.contains('indent');
-        const split = new SplitText(el, {
-          type: useLines ? 'lines,words,chars' : 'words,chars',
-          linesClass: 'split-line',
-          wordsClass: 'at-split-word',
-          charsClass: 'at-split-char',
-          tag: 'span',
-        });
-        splitInstances.push(split);
-
-        if (split.chars && split.chars.length > 0) {
+      if (isDesktopViewport) {
+        document.querySelectorAll<HTMLElement>('.reveal-text').forEach((el) => {
           const isTopHero = Boolean(el.closest('.sec-1-home-3, .orisa-page-hero'));
-          gsap.set(split.chars, { opacity: 0.3, x: 0 });
-          if (isTopHero) {
-            gsap.to(split.chars, {
-              opacity: 1,
-              x: 0,
-              duration: 0.55,
-              stagger: 0.015,
-              ease: 'power2.out',
-            });
-          } else {
+          if (isTopHero) return;
+
+          const useLines = el.classList.contains('indent');
+          const split = new SplitText(el, {
+            type: useLines ? 'lines,words,chars' : 'words,chars',
+            linesClass: 'split-line',
+            wordsClass: 'at-split-word',
+            charsClass: 'at-split-char',
+            tag: 'span',
+          });
+          splitInstances.push(split);
+
+          if (split.chars && split.chars.length > 0) {
+            gsap.set(split.chars, { opacity: 0.3, x: 0 });
             gsap.to(split.chars, {
               scrollTrigger: {
                 trigger: el,
@@ -71,8 +67,8 @@ export function ScrollAnimations() {
               stagger: 0.16,
             });
           }
-        }
-      });
+        });
+      }
 
       cleanups.push(() => {
         splitInstances.forEach((s) => s.revert());
@@ -132,65 +128,67 @@ export function ScrollAnimations() {
           });
       });
 
-      // 5. Text scale hover animation (.text-scale-anim)
-      document.querySelectorAll<HTMLElement>('.text-scale-anim').forEach((heading) => {
-        const originalHtml = heading.innerHTML;
-        const textNodes: Node[] = [];
+      // 5. Text scale hover animation (.text-scale-anim) — pointer hover devices only
+      if (canHover) {
+        document.querySelectorAll<HTMLElement>('.text-scale-anim').forEach((heading) => {
+          const originalHtml = heading.innerHTML;
+          const textNodes: Node[] = [];
 
-        heading.childNodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE && node.textContent) {
-            node.textContent.split(' ').forEach((word, index, array) => {
-              const wordSpan = document.createElement('span');
-              wordSpan.classList.add('at-word-span');
-              word.split('').forEach((letter) => {
-                const letterSpan = document.createElement('span');
-                letterSpan.classList.add('at-letter-span');
-                letterSpan.textContent = letter;
-                wordSpan.appendChild(letterSpan);
+          heading.childNodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent) {
+              node.textContent.split(' ').forEach((word, index, array) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.classList.add('at-word-span');
+                word.split('').forEach((letter) => {
+                  const letterSpan = document.createElement('span');
+                  letterSpan.classList.add('at-letter-span');
+                  letterSpan.textContent = letter;
+                  wordSpan.appendChild(letterSpan);
+                });
+                textNodes.push(wordSpan);
+                if (index < array.length - 1) {
+                  textNodes.push(document.createTextNode(' '));
+                }
               });
-              textNodes.push(wordSpan);
-              if (index < array.length - 1) {
-                textNodes.push(document.createTextNode(' '));
-              }
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              textNodes.push(node.cloneNode(true));
+            }
+          });
+
+          heading.innerHTML = '';
+          textNodes.forEach((n) => heading.appendChild(n));
+
+          const letters = heading.querySelectorAll<HTMLElement>('.at-letter-span');
+          const listeners: Array<() => void> = [];
+
+          letters.forEach((letter, index) => {
+            const onEnter = () => {
+              gsap.to(letter, { scaleY: 1.6, y: '-24%', duration: 0.4, ease: 'sine' });
+              const prev = letters[index - 1];
+              if (prev) gsap.to(prev, { scaleY: 1.3, y: '-12%', duration: 0.4, ease: 'sine' });
+              const next = letters[index + 1];
+              if (next) gsap.to(next, { scaleY: 1.3, y: '-12%', duration: 0.4, ease: 'sine' });
+            };
+            const onLeave = () => {
+              gsap.to(letter, { scaleY: 1, y: '0%', duration: 0.4, ease: 'sine' });
+              [letters[index - 1], letters[index + 1]].forEach((adj) => {
+                if (adj) gsap.to(adj, { scaleY: 1, y: '0%', duration: 0.4, ease: 'sine' });
+              });
+            };
+            letter.addEventListener('mouseenter', onEnter);
+            letter.addEventListener('mouseleave', onLeave);
+            listeners.push(() => {
+              letter.removeEventListener('mouseenter', onEnter);
+              letter.removeEventListener('mouseleave', onLeave);
             });
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            textNodes.push(node.cloneNode(true));
-          }
-        });
+          });
 
-        heading.innerHTML = '';
-        textNodes.forEach((n) => heading.appendChild(n));
-
-        const letters = heading.querySelectorAll<HTMLElement>('.at-letter-span');
-        const listeners: Array<() => void> = [];
-
-        letters.forEach((letter, index) => {
-          const onEnter = () => {
-            gsap.to(letter, { scaleY: 1.6, y: '-24%', duration: 0.4, ease: 'sine' });
-            const prev = letters[index - 1];
-            if (prev) gsap.to(prev, { scaleY: 1.3, y: '-12%', duration: 0.4, ease: 'sine' });
-            const next = letters[index + 1];
-            if (next) gsap.to(next, { scaleY: 1.3, y: '-12%', duration: 0.4, ease: 'sine' });
-          };
-          const onLeave = () => {
-            gsap.to(letter, { scaleY: 1, y: '0%', duration: 0.4, ease: 'sine' });
-            [letters[index - 1], letters[index + 1]].forEach((adj) => {
-              if (adj) gsap.to(adj, { scaleY: 1, y: '0%', duration: 0.4, ease: 'sine' });
-            });
-          };
-          letter.addEventListener('mouseenter', onEnter);
-          letter.addEventListener('mouseleave', onLeave);
-          listeners.push(() => {
-            letter.removeEventListener('mouseenter', onEnter);
-            letter.removeEventListener('mouseleave', onLeave);
+          cleanups.push(() => {
+            listeners.forEach((fn) => fn());
+            heading.innerHTML = originalHtml;
           });
         });
-
-        cleanups.push(() => {
-          listeners.forEach((fn) => fn());
-          heading.innerHTML = originalHtml;
-        });
-      });
+      }
 
       // 6. Brand logo vertical ticker (.at-brand-scroll)
       document.querySelectorAll<HTMLElement>('.at-brand-scroll .at-brand-item .brand').forEach((brandEl) => {

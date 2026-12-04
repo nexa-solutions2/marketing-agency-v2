@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { EXPANDED_SERVICE_TRACKS, SERVICES } from '@/data/marketing-data';
+import Image from 'next/image';
+import { ALL_SERVICES } from '@/data/services';
+import { SERVICES } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import {
   ArrowRightDoubleIcon,
@@ -11,7 +13,7 @@ import {
 } from '@/components/icons/OrisaIcons';
 
 export function ServicesSection() {
-  const { navigateTo, setActiveModal } = useSite();
+  const { navigateTo } = useSite();
 
   return (
     <section id="core-services" className="sec-4-home-3 orisa-services-section pt-60 pb-80 lg:px-10">
@@ -80,7 +82,7 @@ export function ServicesSection() {
                   <div className="item">
                     <div className="content d-flex align-items-center">
                       <span className="fz-font-md neutral-500">{service.number}</span>
-                      <h4 className="h6 mb-0 hover:text-[#F0460E]">{service.navTitle}</h4>
+                      <h3 className="h6 mb-0 hover:text-[#F0460E]">{service.navTitle}</h3>
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path
                           d="M12.1716 8.77806L8.55964e-06 8.77806L1.47897e-06 6.77807L12.1716 6.77807L6.80761 1.41412L8.22183 -9.53337e-05L16 7.77806L8.22181 15.5562L6.80759 14.142L12.1716 8.77806Z"
@@ -102,7 +104,7 @@ export function ServicesSection() {
           <div className="col-xxl-7 col-lg-8 offset-xxl-1 p-relative">
             <div className="scroll-section vertical-section section">
               <div className="wrapper">
-                <div role="list" className="list">
+                <div className="list">
                   {SERVICES.map((service) => (
                     <div key={service.id} id={service.id} className="item">
                       <div className="container bg-[#F0460E] rounded-[12px] h-100">
@@ -125,8 +127,14 @@ export function ServicesSection() {
                           <div className="col-lg-6 col-md-6 col-12">
                             <div className="px-3 pb-3 p-md-3 ps-md-0 pe-lg-4">
                               <div className="service-card-media rounded-3 overflow-hidden">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img className="service-card-img" src={service.image} alt={service.imageAlt} />
+                                <Image
+                                  className="service-card-img"
+                                  src={service.image}
+                                  alt={service.imageAlt}
+                                  width={1536}
+                                  height={1024}
+                                  sizes="(max-width: 767px) 90vw, 460px"
+                                />
                               </div>
                             </div>
                           </div>
@@ -141,79 +149,90 @@ export function ServicesSection() {
         </div>
       </div>
 
-      {/* Expanded Specialized Solutions: Digital Marketing, Web & Ecommerce, SEO, Software & AI Automation */}
+      {/* Dedicated Service Pages Directory */}
       <div className="container pt-30">
         <div className="row g-4 align-items-end mb-40">
           <div className="col-lg-8">
             <span className="fz-font-label text-uppercase fw-600 theme-primary d-block mb-2">
-              Full-Stack Growth &amp; Engineering
+              Dedicated Service Practices
             </span>
             <h2 className="h3 fw-600 mb-0 reveal-text">
-              Specialized Digital Marketing, Web Development, SEO &amp; AI Automation Solutions
+              Explore All 8 Digital Marketing, Web Development, SEO &amp; AI Services
             </h2>
           </div>
           <div className="col-lg-4">
             <p className="fz-font-md neutral-500 mb-0">
-              Built specifically for startups, ecommerce stores, local businesses, and scaling enterprises across Delhi, Noida, Mumbai, and Aligarh.
+              Each service has its own detailed scope, deliverables, timeline, FAQs, and starting investment range.
             </p>
           </div>
         </div>
 
         <div className="row g-4">
-          {EXPANDED_SERVICE_TRACKS.map((track, idx) => (
+          {ALL_SERVICES.map((svc, idx) => (
             <div
-              key={track.id}
-              id={track.id}
+              key={svc.slug}
               className="col-lg-6 col-12 at_fade_anim"
-              data-delay={String(0.1 + idx * 0.08)}
+              data-delay={String(0.06 + (idx % 4) * 0.05)}
               data-fade-from="bottom"
             >
               <article className="bg-neutral-50 border-100 rounded-4 p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
-                    <span className="category-tag">{track.badge}</span>
+                    <span className="category-tag">{svc.badge}</span>
                   </div>
-                  <h3 className="h4 fw-600 mb-3">{track.title}</h3>
+                  <h3 className="h4 fw-600 mb-2">
+                    <Link
+                      href={`/services/${svc.slug}`}
+                      className="neutral-900 text-decoration-none hover:text-[#F0460E]"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo(`/services/${svc.slug}`);
+                      }}
+                    >
+                      {svc.navLabel}
+                    </Link>
+                  </h3>
                   <p className="fz-font-md neutral-500 mb-4" style={{ lineHeight: 1.65 }}>
-                    {track.summary}
+                    {svc.valueProposition}
                   </p>
 
                   <p className="fz-font-label text-uppercase fw-700 neutral-900 mb-2">
-                    What Is Included
+                    Key Deliverables
                   </p>
                   <ul className="list-unstyled d-flex flex-column gap-2 mb-4">
-                    {track.highlights.map((item) => (
-                      <li key={item} className="d-flex align-items-start gap-2 fz-font-md neutral-800">
+                    {svc.included.slice(0, 4).map((item) => (
+                      <li key={item.title} className="d-flex align-items-start gap-2 fz-font-md neutral-800">
                         <span className="theme-primary fw-700" aria-hidden="true">✓</span>
-                        <span>{item}</span>
+                        <span>{item.title}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-3 border-top border-dark/10">
-                  <div className="d-flex flex-wrap gap-2 mb-3">
-                    {track.targetAudiences.map((aud) => (
-                      <span key={aud} className="orisa-pill-link">
-                        {aud}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="at-btn border-0"
-                    onClick={() =>
-                      setActiveModal({
-                        type: 'audit',
-                        source: `Track: ${track.title}`,
-                      })
-                    }
+                <div className="pt-3 border-top border-dark/10 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                  <Link
+                    href={`/services/${svc.slug}`}
+                    className="at-btn text-decoration-none"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo(`/services/${svc.slug}`);
+                    }}
                   >
                     <span>
-                      <span className="text-1">Get Custom Proposal</span>
-                      <span className="text-2">Get Custom Proposal</span>
+                      <span className="text-1">Explore {svc.navLabel}</span>
+                      <span className="text-2">Explore {svc.navLabel}</span>
                     </span>
-                  </button>
+                  </Link>
+                  <Link
+                    href="/pricing"
+                    className="fz-font-label text-uppercase fw-700 neutral-900 text-decoration-none hover:text-[#F0460E]"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/pricing');
+                    }}
+                  >
+                    View Pricing →
+                  </Link>
                 </div>
               </article>
             </div>

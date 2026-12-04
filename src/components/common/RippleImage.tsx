@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 
 interface RippleImageProps {
   src: string;
@@ -9,6 +10,8 @@ interface RippleImageProps {
   imgClassName?: string;
   width?: number;
   height?: number;
+  priority?: boolean;
+  sizes?: string;
 }
 
 export function RippleImage({
@@ -16,6 +19,10 @@ export function RippleImage({
   alt,
   className = 'ripple-image ripples',
   imgClassName = 'img-cover',
+  width = 800,
+  height = 600,
+  priority = false,
+  sizes = '(max-width: 767px) 94vw, (max-width: 1199px) 45vw, 400px',
 }: RippleImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -23,8 +30,20 @@ export function RippleImage({
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallViewport =
+      typeof window !== 'undefined' && window.innerWidth < 992;
+
+    if (prefersReducedMotion || isSmallViewport) {
+      return;
+    }
+
     let cancelled = false;
     let destroyFn: (() => void) | null = null;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
 
     async function initRipple() {
       const [{ default: jQuery }, { default: imagesLoaded }, rippleMod] = await Promise.all([
@@ -39,7 +58,9 @@ export function RippleImage({
       win.jQuery = jQuery;
       win.$ = jQuery;
 
-      const jqPlugin = jQuery as unknown as { fn: { ripples?: (opts: Record<string, unknown> | string) => void } };
+      const jqPlugin = jQuery as unknown as {
+        fn: { ripples?: (opts: Record<string, unknown> | string) => void };
+      };
       if (!jqPlugin.fn.ripples) {
         rippleMod.registerRipplesPlugin(jQuery);
       }
@@ -79,23 +100,48 @@ export function RippleImage({
             };
           }
         } catch {
-          // Graceful fallback to standard <img> when WebGL float textures are unavailable
+          // Graceful fallback when WebGL float textures are unavailable
         }
       });
     }
 
-    void initRipple();
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(
+        () => {
+          if (!cancelled) void initRipple();
+        },
+        { timeout: 1500 },
+      );
+    } else {
+      timerId = setTimeout(() => {
+        if (!cancelled) void initRipple();
+      }, 700);
+    }
 
     return () => {
       cancelled = true;
+      if (idleId !== null && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        clearTimeout(timerId);
+      }
       destroyFn?.();
     };
   }, [src]);
 
   return (
     <div ref={containerRef} className={className}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={imgClassName} src={src} alt={alt} />
+      <Image
+        className={imgClassName}
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? 'eager' : 'lazy'}
+      />
     </div>
   );
 }

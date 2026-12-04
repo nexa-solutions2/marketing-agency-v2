@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { siteConfig } from '@/config/site.config';
 import { BUDGET_OPTIONS } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 
@@ -9,20 +10,20 @@ const LEGAL_COPY: Record<
   string[]
 > = {
   'Term & Conditions': [
-    'By subscribing to Nexa briefings or requesting a growth audit, you agree to receive relevant strategy insights and project communications from Nexa Performance Marketing Agency.',
-    'All campaign projections and historical benchmarks displayed on this site reflect past client outcomes and are scoped individually during discovery.',
+    `By subscribing to ${siteConfig.name} briefings or requesting an audit, you agree to receive strategy insights and project communications from ${siteConfig.legalName}.`,
+    'All project scopes, timelines, and deliverables are finalized in writing prior to campaign or engineering kickoff.',
   ],
   'Privacy Policy': [
-    'Nexa collects only the contact details you voluntarily submit via our newsletter or growth audit forms to respond to your inquiry and share requested resources.',
-    'We never sell your data to third parties. Contact hello@nexa.agency anytime to review or delete your submission data.',
+    `${siteConfig.name} collects only the contact details you voluntarily submit via our newsletter, audit, or inquiry forms to respond to your request.`,
+    `We never sell your data to third parties. Email ${siteConfig.email} anytime to review or delete your submission data.`,
   ],
   'Terms of Use': [
-    'All case study metrics, creative frameworks, and editorial resources on Nexa are provided for informational and client evaluation purposes.',
-    'Unauthorized automated scraping or redistribution of proprietary campaign materials is prohibited.',
+    `All technical guides, case summaries, and resources on ${siteConfig.name} are provided for informational and client evaluation purposes.`,
+    'Unauthorized automated scraping or redistribution of proprietary materials is prohibited.',
   ],
   'Refund Policy': [
-    'Retainer and performance marketing engagements follow the milestone terms agreed in your signed statement of work.',
-    'For billing questions or adjustments, reach our client operations team at hello@nexa.agency or +212-555-7398.',
+    'Retainer and project engagements follow the milestone and cancellation terms agreed in your signed statement of work.',
+    `For billing questions, reach us at ${siteConfig.email} or ${siteConfig.phoneDisplay}.`,
   ],
 };
 
@@ -125,7 +126,7 @@ export function SiteModals() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Hannah Lee"
+                    placeholder="Your full name"
                     className="form-control py-2 px-3 rounded-3"
                   />
                 </div>
@@ -205,8 +206,8 @@ export function SiteModals() {
               <div className="d-flex flex-column-reverse flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 pt-2">
                 <span className="fz-font-label opacity-75 text-center text-sm-start">
                   Or email{' '}
-                  <a href="mailto:hello@nexa.agency" className="neutral-900 fw-600 text-decoration-none hover:text-[#F0460E]">
-                    hello@nexa.agency
+                  <a href={`mailto:${siteConfig.email}`} className="neutral-900 fw-600 text-decoration-none hover:text-[#F0460E]">
+                    {siteConfig.email}
                   </a>
                 </span>
                 <button

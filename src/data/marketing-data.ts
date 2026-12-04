@@ -1,3 +1,4 @@
+import { siteConfig } from '@/config/site.config';
 import type {
   BlogArticleItem,
   BrandTile,
@@ -440,17 +441,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const STATS_STRIP: StatItem[] = [
-  { count: '120', suffix: '%', label: 'ROI increase' },
-  { prefix: '$', count: '25', suffix: 'M+', label: 'Ad spend managed' },
-  { count: '300', suffix: '+', label: 'Campaigns launched' },
-  { count: '18', suffix: 'K+', label: 'Audience reached' },
-  { count: '500', suffix: 'K+', label: 'Leads generated' },
-];
+export const STATS_STRIP: StatItem[] = siteConfig.verifiedStats;
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
-    id: 'saas-marketplace',
+    id: 'saas-mrkt',
+    slug: 'saas-mrkt',
     title: 'SaaS MRKT',
     category: 'B2B SaaS Marketplace',
     metric: 'B2B SaaS & Cloud Marketplace Platform',
@@ -470,7 +466,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
   },
   {
-    id: 'tint-studio',
+    id: 'tint-studio-ldn',
+    slug: 'tint-studio-ldn',
     title: 'Tint Studio LDN',
     category: 'Automotive',
     metric: 'Premium Automotive Detailing Website',
@@ -489,7 +486,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
   },
   {
-    id: 'binoy-fashion',
+    id: 'binoy',
+    slug: 'binoy',
     title: 'BINOY',
     category: 'Fashion & Ecommerce',
     metric: 'Premium Ethnic Fashion Ecommerce',
@@ -510,6 +508,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     id: 'blue-stars',
+    slug: 'blue-stars',
     title: 'Blue Stars Admissions',
     category: 'Education & Consulting',
     metric: 'College Admissions Consulting Platform',
@@ -529,6 +528,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     id: 'country-bee',
+    slug: 'country-bee',
     title: 'Country Bee',
     category: 'Food & Beverage',
     metric: 'Natural & Organic Honey Ecommerce',
@@ -548,6 +548,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     id: 'west-camp-jaisalmer',
+    slug: 'west-camp-jaisalmer',
     title: 'West Camp Jaisalmer',
     category: 'Travel & Hospitality',
     metric: 'Luxury Desert Travel & Experiences',
@@ -574,40 +575,7 @@ export const SOLUTION_PILLARS: string[] = [
   'Long-term partnerships focused on sustainable results',
 ];
 
-export const TEAM_MEMBERS: TeamMemberItem[] = [
-  {
-    id: 'darrell-steward',
-    name: 'Darrell Steward',
-    role: 'UI/UX Designer',
-    image: '/assets/imgs/pages/img-17.webp',
-    bio: 'Designs high-converting landing systems and brand experiences focused on clarity, velocity, and measurable customer action.',
-    specialties: ['Conversion UI Systems', 'Design Architecture', 'Rapid Prototyping'],
-  },
-  {
-    id: 'amelia-courtney',
-    name: 'Amelia Courtney',
-    role: 'Project Manager',
-    image: '/assets/imgs/pages/img-18.webp',
-    bio: 'Leads cross-channel campaign delivery, experimentation sprints, and transparent client reporting across growth engagements.',
-    specialties: ['Growth Operations', 'Experimentation Sprints', 'Client Delivery'],
-  },
-  {
-    id: 'esther-howard',
-    name: 'Esther Howard',
-    role: 'Software Developer',
-    image: '/assets/imgs/pages/img-19.webp',
-    bio: 'Builds fast web experiences, server-side tracking pipelines, and automated CRM integrations that power attribution accuracy.',
-    specialties: ['Performance Engineering', 'GA4 & Event Tracking', 'CRM Integrations'],
-  },
-  {
-    id: 'jacob-jones',
-    name: 'Jacob Jones',
-    role: 'Marketing CEO',
-    image: '/assets/imgs/pages/img-20.webp',
-    bio: 'Guides full-funnel media strategy and revenue architecture for high-growth SaaS, ecommerce, and enterprise brands.',
-    specialties: ['Full-Funnel Strategy', 'Capital Allocation', 'Executive Advisory'],
-  },
-];
+export const TEAM_MEMBERS: TeamMemberItem[] = siteConfig.teamMembers;
 
 export const GROWTH_PROCESS_STEPS: ProcessStepItem[] = [
   {
@@ -652,7 +620,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'scaling-paid-ads-roas',
     category: 'Paid Media',
     title: 'Scaling Meta & Google Ads Without Losing ROAS Efficiency',
-    author: 'Jacob Jones',
+    author: siteConfig.defaultAuthor,
     date: 'Nov 18, 2026',
     readTime: '5 min read',
     image: '/assets/imgs/pages/img-71.webp',
@@ -674,7 +642,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'search-intent-organic-pipeline',
     category: 'SEO Growth',
     title: 'Search Intent Mapping: Turning Organic Traffic Into Pipeline',
-    author: 'Amelia Courtney',
+    author: siteConfig.defaultAuthor,
     date: 'Nov 11, 2026',
     readTime: '6 min read',
     image: '/assets/imgs/pages/img-72.webp',
@@ -696,7 +664,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'landing-page-cro-fixes',
     category: 'CRO',
     title: 'Landing Page Psychology: 5 Friction Fixes That Lift Conversions',
-    author: 'Darrell Steward',
+    author: siteConfig.defaultAuthor,
     date: 'Nov 4, 2026',
     readTime: '4 min read',
     image: '/assets/imgs/pages/img-73.webp',
@@ -717,7 +685,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'server-side-attribution-funnels',
     category: 'Attribution',
     title: 'Server-Side Tracking & Multi-Touch Attribution for Modern Funnels',
-    author: 'Esther Howard',
+    author: siteConfig.defaultAuthor,
     date: 'Oct 26, 2026',
     readTime: '7 min read',
     image: '/assets/imgs/pages/img-51.webp',
@@ -738,7 +706,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'lifecycle-email-automation',
     category: 'Automation',
     title: 'Lifecycle Email Workflows That Recover Lost Leads Automatically',
-    author: 'Amelia Courtney',
+    author: siteConfig.defaultAuthor,
     date: 'Oct 18, 2026',
     readTime: '5 min read',
     image: '/assets/imgs/pages/img-52.webp',
@@ -759,7 +727,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'high-converting-ad-creative',
     category: 'Creative',
     title: 'Why High-Converting Ad Creative Starts With Positioning Clarity',
-    author: 'Jacob Jones',
+    author: siteConfig.defaultAuthor,
     date: 'Oct 9, 2026',
     readTime: '5 min read',
     image: '/assets/imgs/pages/img-53.webp',
@@ -779,7 +747,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'local-seo-small-business-aligarh-delhi',
     category: 'SEO Growth',
     title: 'Local SEO Playbook for Small Businesses in Aligarh & Delhi NCR',
-    author: 'Amelia Courtney',
+    author: siteConfig.defaultAuthor,
     date: 'Oct 2, 2026',
     readTime: '6 min read',
     image: '/assets/imgs/pages/img-72.webp',
@@ -800,7 +768,7 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
     id: 'ecommerce-saas-ai-automation-noida-mumbai',
     category: 'Web & Tech',
     title: 'Ecommerce, SaaS & AI Automation Stack for Startups in Noida & Mumbai',
-    author: 'Esther Howard',
+    author: siteConfig.defaultAuthor,
     date: 'Sep 24, 2026',
     readTime: '7 min read',
     image: '/assets/imgs/pages/img-51.webp',
@@ -819,20 +787,29 @@ export const BLOG_ARTICLES: BlogArticleItem[] = [
   },
 ];
 
-export const POPULAR_SEARCHES: string[] = [
-  'Digital Marketing Delhi',
-  'SEO Services Aligarh',
-  'Website Development Mumbai',
-  'Ecommerce Noida',
-  'AI Automation',
-  'Google Ads & PPC',
-  'SaaS Development',
-  'Instagram Marketing',
-  'Mobile App Development',
-  'Conversion Optimization',
-  'Custom Software',
-  'Small Business Growth',
+export interface PopularSearchLink {
+  label: string;
+  href: string;
+}
+
+export const POPULAR_SEARCH_LINKS: PopularSearchLink[] = [
+  { label: 'Digital Marketing Aligarh', href: '/digital-marketing-agency-aligarh' },
+  { label: 'SEO Services Aligarh', href: '/seo-services-aligarh' },
+  { label: 'Website Dev Aligarh', href: '/website-development-aligarh' },
+  { label: 'Digital Marketing Noida', href: '/digital-marketing-agency-noida' },
+  { label: 'Website Dev Noida', href: '/website-development-noida' },
+  { label: 'Digital Marketing Delhi', href: '/digital-marketing-agency-delhi' },
+  { label: 'Digital Marketing Mumbai', href: '/digital-marketing-agency-mumbai' },
+  { label: 'SEO Services India', href: '/services/seo-services' },
+  { label: 'Website Development', href: '/services/website-development' },
+  { label: 'Google Ads & PPC', href: '/services/google-ads-ppc' },
+  { label: 'Ecommerce Development', href: '/services/ecommerce-development' },
+  { label: 'AI Business Automation', href: '/services/ai-automation' },
+  { label: 'Pricing Plans (₹)', href: '/pricing' },
+  { label: 'Free SEO Audit', href: '/free-seo-audit' },
 ];
+
+export const POPULAR_SEARCHES: string[] = POPULAR_SEARCH_LINKS.map((item) => item.label);
 
 export const HEADER_MENU_ITEMS: NavMenuItem[] = [
   {
@@ -848,20 +825,30 @@ export const HEADER_MENU_ITEMS: NavMenuItem[] = [
         title: 'Digital & SEO Growth',
         items: [
           { label: 'All Services Overview', href: '/services' },
-          { label: 'Performance & Google Ads', href: '/services#digital-marketing' },
-          { label: 'Local & Technical SEO', href: '/services#seo-services' },
-          { label: 'Social Media & Instagram Ads', href: '/services#digital-marketing' },
-          { label: 'CRO & Analytics Attribution', href: '/services#core-services' },
+          { label: 'SEO Services India', href: '/services/seo-services' },
+          { label: 'Google Ads & PPC', href: '/services/google-ads-ppc' },
+          { label: 'Social Media Marketing', href: '/services/social-media-marketing' },
+          { label: 'Free SEO Audit', href: '/free-seo-audit' },
         ],
       },
       {
         title: 'Web, Software & AI',
         items: [
-          { label: 'Website & Web Design', href: '/services#web-development' },
-          { label: 'Ecommerce Development', href: '/services#web-development' },
-          { label: 'SaaS & Custom Software', href: '/services#ai-automation' },
-          { label: 'Mobile App & AI Automation', href: '/services#ai-automation' },
-          { label: 'Free Growth Audit', href: '/contact', action: 'open-audit' },
+          { label: 'Website Development', href: '/services/website-development' },
+          { label: 'Ecommerce Development', href: '/services/ecommerce-development' },
+          { label: 'AI Business Automation', href: '/services/ai-automation' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'SaaS Development', href: '/services/saas-development' },
+        ],
+      },
+      {
+        title: 'Cities We Serve',
+        items: [
+          { label: 'Digital Marketing Aligarh', href: '/digital-marketing-agency-aligarh' },
+          { label: 'SEO Services Aligarh', href: '/seo-services-aligarh' },
+          { label: 'Digital Marketing Noida', href: '/digital-marketing-agency-noida' },
+          { label: 'Digital Marketing Delhi', href: '/digital-marketing-agency-delhi' },
+          { label: 'Digital Marketing Mumbai', href: '/digital-marketing-agency-mumbai' },
         ],
       },
     ],
@@ -874,18 +861,19 @@ export const HEADER_MENU_ITEMS: NavMenuItem[] = [
       {
         title: 'Featured Case Studies',
         items: [
-          { label: 'All Client Work & Results', href: '/work' },
-          { label: 'SaaS MRKT — B2B Marketplace', href: '/work#saas-marketplace', action: 'open-case', targetId: 'saas-marketplace' },
-          { label: 'Tint Studio LDN — Automotive', href: '/work#tint-studio', action: 'open-case', targetId: 'tint-studio' },
-          { label: 'BINOY — Fashion Ecommerce', href: '/work#binoy-fashion', action: 'open-case', targetId: 'binoy-fashion' },
+          { label: 'All Client Case Studies', href: '/work' },
+          { label: 'SaaS MRKT — B2B Marketplace', href: '/work/saas-mrkt' },
+          { label: 'Tint Studio LDN — Automotive', href: '/work/tint-studio-ldn' },
+          { label: 'BINOY — Fashion Ecommerce', href: '/work/binoy' },
         ],
       },
       {
-        title: 'Industry Success',
+        title: 'More Portfolio & Pricing',
         items: [
-          { label: 'Blue Stars — Education', href: '/work#blue-stars', action: 'open-case', targetId: 'blue-stars' },
-          { label: 'Country Bee — Organic D2C', href: '/work#country-bee', action: 'open-case', targetId: 'country-bee' },
-          { label: 'West Camp — Hospitality', href: '/work#west-camp-jaisalmer', action: 'open-case', targetId: 'west-camp-jaisalmer' },
+          { label: 'Blue Stars — Education', href: '/work/blue-stars' },
+          { label: 'Country Bee — Organic D2C', href: '/work/country-bee' },
+          { label: 'West Camp — Hospitality', href: '/work/west-camp-jaisalmer' },
+          { label: 'Pricing & Packages', href: '/pricing' },
         ],
       },
     ],
@@ -895,30 +883,30 @@ export const HEADER_MENU_ITEMS: NavMenuItem[] = [
     href: '/about',
     items: [
       { label: 'About Nexa Agency', href: '/about' },
-      { label: 'Our Approach & Pillars', href: '/about#solutions' },
-      { label: '5-Step Growth Process', href: '/about#process' },
-      { label: 'Leadership Team', href: '/about#team' },
-      { label: 'Trusted Platforms', href: '/about#brands' },
+      { label: 'Pricing & Packages (₹)', href: '/pricing' },
+      { label: 'Free SEO Audit', href: '/free-seo-audit' },
+      { label: 'Frequently Asked Questions', href: '/faq' },
     ],
   },
   {
     label: 'Blog',
     href: '/blog',
     items: [
-      { label: 'All Growth Blog Posts', href: '/blog' },
-      { label: 'Scaling Paid Ads & ROAS', href: '/blog#scaling-paid-ads-roas', action: 'open-article', targetId: 'scaling-paid-ads-roas' },
-      { label: 'Local SEO for Aligarh & Delhi', href: '/blog#local-seo-small-business-aligarh-delhi', action: 'open-article', targetId: 'local-seo-small-business-aligarh-delhi' },
-      { label: 'Ecommerce, SaaS & AI Stack', href: '/blog#ecommerce-saas-ai-automation-noida-mumbai', action: 'open-article', targetId: 'ecommerce-saas-ai-automation-noida-mumbai' },
-      { label: 'Monthly Newsletter', href: '/blog#newsletter' },
+      { label: 'All Growth Blog Guides', href: '/blog' },
+      { label: 'Digital Marketing Cost India', href: '/blog/digital-marketing-cost-india-small-businesses' },
+      { label: 'Website Development Cost India', href: '/blog/website-development-cost-india' },
+      { label: 'Google Business Profile SEO', href: '/blog/optimize-google-business-profile-local-seo' },
+      { label: 'Aligarh Small Business Guide', href: '/blog/digital-marketing-small-businesses-aligarh' },
     ],
   },
   {
     label: 'Contact',
     href: '/contact',
     items: [
-      { label: 'Contact & Free Audit', href: '/contact' },
-      { label: 'Marketing Solutions', href: '/contact#marketing-solutions' },
-      { label: 'FAQs & Timelines', href: '/contact#faqs' },
+      { label: 'Contact & Consultation', href: '/contact' },
+      { label: 'Free SEO Audit', href: '/free-seo-audit' },
+      { label: 'Pricing Plans', href: '/pricing' },
+      { label: 'FAQs', href: '/faq' },
     ],
   },
 ];

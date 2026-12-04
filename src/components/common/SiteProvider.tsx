@@ -57,11 +57,45 @@ function getServerThemeSnapshot(): ThemeMode {
   return 'light';
 }
 
+const LEGACY_HASH_REDIRECTS: Record<string, string> = {
+  '/services#seo-services': '/services/seo-services',
+  '/services#seo-content-growth': '/services/seo-services',
+  '/services#web-development': '/services/website-development',
+  '/services#digital-marketing': '/services/google-ads-ppc',
+  '/services#performance-marketing': '/services/google-ads-ppc',
+  '/services#ai-automation': '/services/ai-automation',
+  '/services#marketing-automation': '/services/ai-automation',
+  '/work#saas-marketplace': '/work/saas-mrkt',
+  '/work#saas-mrkt': '/work/saas-mrkt',
+  '/work#tint-studio': '/work/tint-studio-ldn',
+  '/work#tint-studio-ldn': '/work/tint-studio-ldn',
+  '/work#binoy-fashion': '/work/binoy',
+  '/work#binoy': '/work/binoy',
+  '/work#blue-stars': '/work/blue-stars',
+  '/work#country-bee': '/work/country-bee',
+  '/work#west-camp-jaisalmer': '/work/west-camp-jaisalmer',
+  '/blog#scaling-paid-ads-roas': '/blog/scaling-paid-ads-roas',
+  '/blog#search-intent-organic-pipeline': '/blog/search-intent-organic-pipeline',
+  '/blog#landing-page-cro-fixes': '/blog/landing-page-cro-fixes',
+  '/blog#local-seo-small-business-aligarh-delhi': '/blog/local-seo-small-business-aligarh-delhi',
+  '/blog#ecommerce-saas-ai-automation-noida-mumbai': '/blog/ecommerce-saas-ai-automation-noida-mumbai',
+  '/contact#faqs': '/faq',
+};
+
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.hash) return;
+    const key = `${pathname}${window.location.hash}`;
+    const target = LEGACY_HASH_REDIRECTS[key];
+    if (target) {
+      router.replace(target);
+    }
+  }, [pathname, router]);
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [isSidebarOpen, setSidebarOpen] = useState(false);

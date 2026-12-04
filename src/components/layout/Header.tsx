@@ -18,7 +18,6 @@ export function Header() {
     setSidebarOpen,
     isFullMenuOpen,
     setFullMenuOpen,
-    setActiveModal,
     navigateTo,
     handleNavAction,
   } = useSite();
@@ -51,9 +50,12 @@ export function Header() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     className="invert-0"
-                    style={{ width: '40px' }}
+                    width={40}
+                    height={40}
+                    style={{ width: '40px', height: '40px' }}
                     src="/assets/imgs/template/logo/favicon.svg"
-                    alt="Nexa"
+                    alt=""
+                    aria-hidden="true"
                   />
                   <p className="h6 fw-700 fz-25 mb-0 ml-2">Nexa</p>
                 </Link>
@@ -89,53 +91,97 @@ export function Header() {
                           </Link>
 
                           {menu.isMegaMenu && menu.columns ? (
-                            <div className="at-submenu submenu at-megamenu orisa-header-megamenu">
-                              <div className="row g-4">
+                            <div
+                              className={`at-submenu submenu at-megamenu orisa-header-megamenu ${
+                                menu.columns.length >= 3 ? 'orisa-megamenu-3col' : 'orisa-megamenu-2col'
+                              }`}
+                            >
+                              <div className="row g-3 g-xxl-4">
                                 {menu.columns.map((col) => (
                                   <div
                                     key={col.title}
-                                    className={menu.columns?.length === 2 ? 'col-xl-6' : 'col-xl-4'}
+                                    className={
+                                      menu.columns?.length === 2
+                                        ? 'col-12 col-xl-6'
+                                        : 'col-12 col-xl-4'
+                                    }
                                   >
-                                    <div className="at-megamenu-box">
-                                      <div className="at-megamenu-title-wrap">
+                                    <div className="at-megamenu-box orisa-megamenu-col">
+                                      <div className="at-megamenu-title-wrap orisa-megamenu-col-head">
                                         <span className="at-megamenu-title">{col.title}</span>
                                         <MegamenuArrowIcon />
                                       </div>
-                                      <ul>
-                                        {col.items.map((item) => (
-                                          <li key={`${col.title}-${item.label}`}>
-                                            <Link
-                                              href={item.href}
-                                              onClick={(e) => {
-                                                e.preventDefault();
-                                                handleNavAction(item);
-                                              }}
-                                            >
-                                              {item.label}
-                                            </Link>
-                                          </li>
-                                        ))}
+                                      <ul className="orisa-megamenu-list">
+                                        {col.items.map((item) => {
+                                          const itemActive = pathname === item.href;
+                                          return (
+                                            <li key={`${col.title}-${item.label}`}>
+                                              <Link
+                                                href={item.href}
+                                                className={itemActive ? 'is-current' : undefined}
+                                                onClick={(e) => {
+                                                  e.preventDefault();
+                                                  handleNavAction(item);
+                                                }}
+                                              >
+                                                <span>{item.label}</span>
+                                              </Link>
+                                            </li>
+                                          );
+                                        })}
                                       </ul>
                                     </div>
                                   </div>
                                 ))}
                               </div>
-                            </div>
-                          ) : menu.items ? (
-                            <ul className="at-submenu submenu">
-                              {menu.items.map((item) => (
-                                <li key={item.label}>
+
+                              <div className="orisa-megamenu-footer">
+                                <span className="orisa-megamenu-footer-note">
+                                  Serving Aligarh, Noida, Delhi &amp; Mumbai
+                                </span>
+                                <div className="d-flex align-items-center gap-2">
                                   <Link
-                                    href={item.href}
+                                    href="/pricing"
+                                    className="orisa-megamenu-pill"
                                     onClick={(e) => {
                                       e.preventDefault();
-                                      handleNavAction(item);
+                                      navigateTo('/pricing');
                                     }}
                                   >
-                                    {item.label}
+                                    Pricing (₹)
                                   </Link>
-                                </li>
-                              ))}
+                                  <Link
+                                    href="/free-seo-audit"
+                                    className="orisa-megamenu-pill is-primary"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      navigateTo('/free-seo-audit');
+                                    }}
+                                  >
+                                    Free SEO Audit →
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
+                          ) : menu.items ? (
+                            <ul className="at-submenu submenu orisa-dropdown-menu">
+                              {menu.items.map((item) => {
+                                const itemActive = pathname === item.href;
+                                return (
+                                  <li key={item.label}>
+                                    <Link
+                                      href={item.href}
+                                      className={itemActive ? 'is-current' : undefined}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleNavAction(item);
+                                      }}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                );
+                              })}
                             </ul>
                           ) : null}
                         </li>
@@ -166,16 +212,19 @@ export function Header() {
                   <GridMenuIcon size={18} />
                 </button>
 
-                <button
-                  type="button"
-                  className="at-btn orisa-header-cta-btn d-none d-md-block border-0"
-                  onClick={() => setActiveModal({ type: 'audit', source: 'Header Get Started' })}
+                <Link
+                  href="/free-seo-audit"
+                  className="at-btn orisa-header-cta-btn d-none d-md-block text-decoration-none"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/free-seo-audit');
+                  }}
                 >
                   <span>
-                    <span className="text-1 text-capitalize">Get started</span>
-                    <span className="text-2 text-capitalize">Get started</span>
+                    <span className="text-1 text-capitalize">Free SEO Audit</span>
+                    <span className="text-2 text-capitalize">Free SEO Audit</span>
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>

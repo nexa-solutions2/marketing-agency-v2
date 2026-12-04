@@ -45,9 +45,12 @@ export function OffcanvasFullMenu() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="invert-0"
-                style={{ width: '30px' }}
+                width={30}
+                height={30}
+                style={{ width: '30px', height: '30px' }}
                 src="/assets/imgs/template/logo/favicon.svg"
-                alt="Nexa"
+                alt=""
+                aria-hidden="true"
               />
               <p className="h6 fw-700 fz-24 mb-0">Nexa</p>
             </Link>
@@ -87,24 +90,53 @@ export function OffcanvasFullMenu() {
                       </Link>
                       {hasChildren && (
                         <>
-                          <ul
+                          <div
                             className="at-submenu submenu"
                             style={{ display: isActive ? 'block' : 'none' }}
                           >
-                            {flatItems.map((item, idx) => (
-                              <li key={`${menu.label}-full-${item.label}-${idx}`}>
-                                <Link
-                                  href={item.href}
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    handleNavAction(item);
-                                  }}
-                                >
-                                  {item.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                            {menu.columns ? (
+                              <div className="orisa-mobile-megamenu">
+                                {menu.columns.map((col) => (
+                                  <div key={col.title} className="orisa-mobile-megamenu-group">
+                                    <span className="orisa-mobile-megamenu-title">
+                                      {col.title}
+                                    </span>
+                                    <ul>
+                                      {col.items.map((item, idx) => (
+                                        <li key={`${menu.label}-full-${col.title}-${item.label}-${idx}`}>
+                                          <Link
+                                            href={item.href}
+                                            onClick={(e) => {
+                                              e.preventDefault();
+                                              handleNavAction(item);
+                                            }}
+                                          >
+                                            {item.label}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <ul>
+                                {flatItems.map((item, idx) => (
+                                  <li key={`${menu.label}-full-${item.label}-${idx}`}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleNavAction(item);
+                                      }}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                           <button
                             type="button"
                             className="at-menu-close"

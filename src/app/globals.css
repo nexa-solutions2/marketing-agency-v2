@@ -981,12 +981,243 @@ button.at-unstyled-btn {
 
 /* Header mega-menu & responsive refinements (light-only modern polish) */
 .at-main-menu nav ul li .at-megamenu.orisa-header-megamenu {
-  width: min(640px, 85vw);
-  padding: 20px 24px;
-  border-radius: 18px;
-  background-color: #ffffff;
+  width: min(760px, calc(100vw - 40px));
+  padding: 22px 24px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--at-neutral-100);
-  box-shadow: 0 24px 54px -20px rgba(18, 18, 20, 0.16);
+  box-shadow: 0 28px 64px -22px rgba(18, 18, 20, 0.18);
+  left: 50%;
+  transform: translateX(-32%) scale(1, 0);
+  transform-origin: top center;
+}
+
+.at-main-menu nav ul li:hover > .at-megamenu.orisa-header-megamenu,
+.at-main-menu nav ul li:focus-within > .at-megamenu.orisa-header-megamenu {
+  transform: translateX(-32%) scale(1, 1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu.orisa-megamenu-3col {
+  width: min(880px, calc(100vw - 40px));
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu.orisa-megamenu-2col {
+  width: min(620px, calc(100vw - 40px));
+  transform: translateX(-25%) scale(1, 0);
+}
+
+.at-main-menu nav ul li:hover > .at-megamenu.orisa-header-megamenu.orisa-megamenu-2col,
+.at-main-menu nav ul li:focus-within > .at-megamenu.orisa-header-megamenu.orisa-megamenu-2col {
+  transform: translateX(-25%) scale(1, 1);
+}
+
+.orisa-megamenu-col {
+  height: 100%;
+  padding-right: 6px;
+}
+
+@media (min-width: 1200px) {
+  .at-megamenu.orisa-header-megamenu .col-xl-4:not(:last-child) .orisa-megamenu-col,
+  .at-megamenu.orisa-header-megamenu .col-xl-6:not(:last-child) .orisa-megamenu-col {
+    border-right: 1px solid var(--at-neutral-100);
+    padding-right: 16px;
+  }
+}
+
+.at-main-menu nav ul li .orisa-megamenu-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--at-neutral-100);
+}
+
+.at-main-menu nav ul li .orisa-megamenu-col-head .at-megamenu-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
+  color: #b83005;
+}
+
+.at-main-menu nav ul li .orisa-megamenu-col-head svg {
+  width: 10px;
+  height: 10px;
+  color: #b83005;
+  flex-shrink: 0;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--at-neutral-700);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-list li a:hover,
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-list li a.is-current {
+  background-color: var(--at-neutral-50);
+  color: var(--at-neutral-900) !important;
+  padding-left: 14px;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-list li a.is-current {
+  color: #b83005 !important;
+  font-weight: 600;
+}
+
+.orisa-megamenu-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--at-neutral-100);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orisa-megamenu-footer-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--at-neutral-500);
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid var(--at-neutral-200);
+  background-color: var(--at-neutral-50);
+  color: var(--at-neutral-900);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-pill:hover {
+  border-color: var(--at-neutral-900);
+  background-color: var(--at-neutral-900);
+  color: #ffffff !important;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-pill.is-primary {
+  border-color: #c43406;
+  background-color: #c43406;
+  color: #ffffff !important;
+}
+
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu .orisa-megamenu-pill.is-primary:hover {
+  border-color: var(--at-neutral-900);
+  background-color: var(--at-neutral-900);
+}
+
+/* Standard dropdown submenus (About, Blog, Contact) */
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu {
+  width: 280px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--at-neutral-100);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 48px -18px rgba(18, 18, 20, 0.16);
+}
+
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu li {
+  padding: 0;
+}
+
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu li a {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--at-neutral-700);
+}
+
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu li a:hover,
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu li a.is-current {
+  padding-left: 16px;
+  background-color: var(--at-neutral-50);
+  color: var(--at-neutral-900) !important;
+}
+
+.at-main-menu nav ul li .submenu.orisa-dropdown-menu li a.is-current {
+  color: #b83005 !important;
+  font-weight: 600;
+}
+
+/* Mobile & Fullscreen offcanvas grouped mega-menu */
+.orisa-mobile-megamenu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 8px 0 12px;
+}
+
+@media (min-width: 576px) {
+  .at-offcanvas-2-wrapper .orisa-mobile-megamenu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.orisa-mobile-megamenu-group {
+  background-color: var(--at-neutral-50);
+  border: 1px solid var(--at-neutral-100);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.orisa-mobile-megamenu-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b83005;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--at-neutral-100);
+}
+
+.orisa-mobile-megamenu-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orisa-mobile-megamenu-group ul li a {
+  display: block;
+  padding: 6px 4px;
+  font-size: 14.5px;
+  line-height: 1.35;
 }
 
 .hamburger-sticky-menu {
@@ -1863,4 +2094,96 @@ textarea.form-control::-webkit-scrollbar-thumb:hover {
   ::-webkit-scrollbar-thumb {
     border: 1px solid var(--at-neutral-50, #f7f7f5);
   }
+}
+
+/* Mobile bottom click-to-call + WhatsApp bar */
+.orisa-mobile-sticky-cta {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 990;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--at-neutral-100);
+  box-shadow: 0 14px 32px -12px rgba(18, 18, 20, 0.25);
+}
+
+.orisa-mobile-cta-btn {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.orisa-mobile-cta-call {
+  background-color: var(--at-neutral-900);
+  color: #ffffff;
+}
+
+.orisa-mobile-cta-whatsapp {
+  background-color: #c43406;
+  color: #ffffff;
+}
+
+/* WCAG AA accessible contrast for small 12px-16px brand labels on light surfaces */
+.fz-font-label.theme-primary,
+.blog-card-2__category,
+.orisa-cta-eyebrow,
+.orisa-newsletter-card-kicker,
+.at-btn .text-\[\#F0460E\],
+.navigation-sec4home3 li .item.active h3,
+.navigation-sec4home3 li .item.active h4,
+.navigation-sec4home3 li .item.active .h6,
+.orisa-city-chip {
+  color: #b83005 !important;
+}
+
+.sale-off,
+.orisa-desktop-sticky-cta,
+.alt-portfolio-tag.bg-theme-primary {
+  background-color: #c43406 !important;
+}
+
+/* Service stack orange card AA contrast boost for small white bullet text */
+.sec-4-home-3 .bg-\[\#F0460E\] {
+  background-color: #c83506 !important;
+}
+
+@media (max-width: 767.98px) {
+  .orisa-footer-root {
+    padding-bottom: 76px;
+  }
+}
+
+/* Desktop floating sticky audit CTA (Phase 7) */
+.orisa-desktop-sticky-cta {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 960;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 9999px;
+  background-color: var(--at-theme-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px -10px rgba(240, 70, 14, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.orisa-desktop-sticky-cta:hover {
+  transform: translateY(-2px);
+  background-color: var(--at-neutral-900);
+  color: #ffffff;
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { getWhatsAppHref, siteConfig } from '@/config/site.config';
 import { BUDGET_OPTIONS } from '@/data/marketing-data';
 import { SocialIconsList } from '@/components/icons/OrisaIcons';
 
@@ -65,25 +66,37 @@ export function ContactFormSection() {
 
                 <div className="d-flex flex-column gap-3 mb-4">
                   <div className="p-3 rounded-3 bg-neutral-0 border-100">
-                    <span className="fz-font-label text-uppercase neutral-500 d-block mb-1">Phone</span>
-                    <a href="tel:+2125557398" className="h6 fw-600 neutral-900 text-decoration-none">
-                      +212-555-7398
-                    </a>
+                    <span className="fz-font-label text-uppercase neutral-500 d-block mb-1">Phone &amp; WhatsApp</span>
+                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                      <a href={`tel:${siteConfig.phoneTel}`} className="h6 fw-600 neutral-900 text-decoration-none mb-0">
+                        {siteConfig.phoneDisplay}
+                      </a>
+                      <a
+                        href={getWhatsAppHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fz-font-label fw-700 text-uppercase theme-primary text-decoration-none"
+                      >
+                        WhatsApp →
+                      </a>
+                    </div>
                   </div>
                   <div className="p-3 rounded-3 bg-neutral-0 border-100">
                     <span className="fz-font-label text-uppercase neutral-500 d-block mb-1">Email</span>
-                    <a href="mailto:hello@nexa.agency" className="h6 fw-600 neutral-900 text-decoration-none">
-                      hello@nexa.agency
+                    <a href={`mailto:${siteConfig.email}`} className="h6 fw-600 neutral-900 text-decoration-none">
+                      {siteConfig.email}
                     </a>
                   </div>
                   <div className="p-3 rounded-3 bg-neutral-0 border-100">
                     <span className="fz-font-label text-uppercase neutral-500 d-block mb-1">Working Hours</span>
-                    <p className="h6 fw-600 neutral-900 mb-0">Monday – Saturday · 9am – 5pm</p>
+                    <p className="h6 fw-600 neutral-900 mb-0">{siteConfig.businessHours.display}</p>
                   </div>
                   <div className="p-3 rounded-3 bg-neutral-0 border-100">
                     <span className="fz-font-label text-uppercase neutral-500 d-block mb-1">Office</span>
-                    <p className="fz-font-md neutral-900 mb-1">245 Fifth Avenue, Suite 1800, New York, NY 10016</p>
-                    <p className="fz-font-label theme-primary mb-0">Performance Marketing · SEO · Web &amp; AI Engineering</p>
+                    <p className="fz-font-md neutral-900 mb-1">{siteConfig.address.formatted}</p>
+                    <p className="fz-font-label theme-primary mb-0">
+                      Serving {siteConfig.serviceCities.join(' · ')}
+                    </p>
                   </div>
                 </div>
               </div>

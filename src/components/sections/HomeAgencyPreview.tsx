@@ -1,16 +1,17 @@
 'use client';
 
 import Link from 'next/link';
+import { siteConfig } from '@/config/site.config';
 import {
   GROWTH_PROCESS_STEPS,
   SOLUTION_PILLARS,
-  TEAM_MEMBERS,
 } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import { ArrowRightDoubleIcon, BtnCircleArrowIcon } from '@/components/icons/OrisaIcons';
 
 export function HomeAgencyPreview() {
   const { navigateTo, setActiveModal } = useSite();
+  const team = siteConfig.teamMembers;
 
   return (
     <section id="about-overview" className="pt-70 pb-70 p-relative lg:px-10">
@@ -30,7 +31,7 @@ export function HomeAgencyPreview() {
                   </i>
                 </span>
                 <h2 className="h4 fw-600 reveal-text mb-4">
-                  Together, we turn ambitious brands into digital success stories that grow, connect, and perform.
+                  Together, we turn ambitious brands into measurable search, web, and conversion growth engines.
                 </h2>
 
                 <div className="row g-3 mb-4">
@@ -52,28 +53,48 @@ export function HomeAgencyPreview() {
 
               <div className="pt-3 border-top border-dark/10 d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
-                  <span className="d-block fz-font-2xl fw-800 theme-primary">$850M+</span>
-                  <span className="fz-font-md neutral-500">in total client revenue generated</span>
+                  <span className="d-block fz-font-xl fw-700 theme-primary">
+                    {siteConfig.serviceCities.join(' · ')}
+                  </span>
+                  <span className="fz-font-md neutral-500">
+                    Dedicated SEO, paid media, web &amp; AI delivery across India
+                  </span>
                 </div>
-                <div className="d-flex align-items-center gap-2">
-                  {TEAM_MEMBERS.map((member) => (
-                    <button
-                      key={member.id}
-                      type="button"
-                      className="border-0 bg-transparent p-0"
-                      aria-label={`View ${member.name} bio`}
-                      onClick={() => setActiveModal({ type: 'team', item: member })}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="rounded-circle object-fit-cover border border-2 border-[#F0460E]"
-                        style={{ width: '42px', height: '42px' }}
-                      />
-                    </button>
-                  ))}
-                </div>
+                {team.length > 0 ? (
+                  <div className="d-flex align-items-center gap-2">
+                    {team.map((member) => (
+                      <button
+                        key={member.id}
+                        type="button"
+                        className="border-0 bg-transparent p-0"
+                        aria-label={`View ${member.name} bio`}
+                        onClick={() => setActiveModal({ type: 'team', item: member })}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={member.image}
+                          alt={member.name}
+                          width={42}
+                          height={42}
+                          loading="lazy"
+                          className="rounded-circle object-fit-cover border border-2 border-[#F0460E]"
+                          style={{ width: '42px', height: '42px' }}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <Link
+                    href="/pricing"
+                    className="orisa-pill-link text-decoration-none"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/pricing');
+                    }}
+                  >
+                    Explore Pricing Plans →
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -125,7 +146,7 @@ export function HomeAgencyPreview() {
                       navigateTo('/about');
                     }}
                   >
-                    About team &amp; process
+                    About agency &amp; process
                   </Link>
                   <Link
                     className="at-btn-circle"

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
+import { siteConfig } from '@/config/site.config';
+import { ALL_BLOG_POSTS } from '@/data/blog';
 import {
-  DIGITAL_MARKETING_KEYWORDS,
-  SEO_SERVICE_KEYWORDS,
-  SPECIALIZED_IT_ADS_KEYWORDS,
-  buildBlogSchema,
+  SITE_URL,
   buildBreadcrumbSchema,
   buildPageMetadata,
 } from '@/lib/seo';
@@ -14,23 +13,32 @@ import { BlogArchiveSection } from '@/components/sections/BlogArchiveSection';
 import { NewsletterSection } from '@/components/sections/NewsletterSection';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Growth Blog — Digital Marketing, Local SEO, Ecommerce & AI Guides',
+  title: 'Growth Blog | SEO, Web Cost & Marketing Guides',
   description:
-    'Read actionable growth playbooks on Google & Meta Ads ROAS, Local SEO in Aligarh & Delhi, technical SEO in Noida, conversion rate optimization, ecommerce engineering, and AI automation.',
+    'Read practical guides on SEO timelines, digital marketing & website costs in India, Google Business Profile & ecommerce strategy.',
   path: '/blog',
-  keywords: [
-    'Digital Marketing Blog',
-    'SEO Growth Playbooks',
-    'Google Ads & Meta ROAS Strategies',
-    'Local SEO Guide Aligarh & Delhi',
-    'Ecommerce & SaaS Growth Blog',
-    ...SEO_SERVICE_KEYWORDS.slice(0, 6),
-    ...DIGITAL_MARKETING_KEYWORDS.slice(0, 6),
-    ...SPECIALIZED_IT_ADS_KEYWORDS.slice(0, 6),
-  ],
 });
 
 export default function BlogPage() {
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${siteConfig.name} Growth Blog`,
+    url: `${SITE_URL}/blog`,
+    blogPost: ALL_BLOG_POSTS.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      author: {
+        '@type': 'Organization',
+        name: post.author,
+      },
+      datePublished: post.isoDate,
+      image: `${SITE_URL}${post.image}`,
+    })),
+  };
+
   return (
     <main>
       <JsonLd
@@ -39,26 +47,26 @@ export default function BlogPage() {
             { name: 'Home', path: '/' },
             { name: 'Blog', path: '/blog' },
           ]),
-          buildBlogSchema(),
+          blogSchema,
         ]}
       />
       <PageHero
         badge="Growth Blog"
         title="Actionable Marketing &"
         highlight="SEO Insights"
-        description="Deep-dive guides on paid acquisition, local & technical SEO, landing page CRO, ecommerce engineering, and AI business automation—straight from live client campaigns."
+        description="In-depth guides on digital marketing budgets, website development pricing in India, Google Business Profile optimization, local SEO, and AI automation."
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Blog' },
         ]}
         anchors={[
-          { label: 'Featured Stack', href: '/blog#blog' },
-          { label: 'Search & Filter All Posts', href: '/blog#articles' },
-          { label: 'Local SEO Playbook', href: '/blog#local-seo-small-business-aligarh-delhi' },
-          { label: 'Ecommerce & AI Stack', href: '/blog#ecommerce-saas-ai-automation-noida-mumbai' },
-          { label: 'Monthly Newsletter', href: '/blog#newsletter' },
+          { label: 'All Guides', href: '/blog#articles' },
+          { label: 'Pricing Guides', href: '/blog/category/pricing-guides' },
+          { label: 'Local SEO', href: '/blog/category/local-seo' },
+          { label: 'SEO Growth', href: '/blog/category/seo-growth' },
+          { label: 'Web & Ecommerce', href: '/blog/category/web-and-ecommerce' },
         ]}
-        ctaLabel="Discuss a Strategy"
+        ctaLabel="Get Free SEO Audit"
         ctaSource="Blog Page Hero"
       />
       <BlogSection />

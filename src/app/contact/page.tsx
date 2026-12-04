@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
+import { FAQ_ITEMS } from '@/data/marketing-data';
 import {
-  ALL_CITY_SEO_KEYWORDS,
-  DIGITAL_MARKETING_KEYWORDS,
-  SEO_SERVICE_KEYWORDS,
-  SPECIALIZED_IT_ADS_KEYWORDS,
-  WEB_DEVELOPMENT_KEYWORDS,
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildOrganizationSchema,
+  buildLocalBusinessSchema,
   buildPageMetadata,
 } from '@/lib/seo';
 import { JsonLd } from '@/components/common/JsonLd';
@@ -17,17 +13,10 @@ import { MarketingHighlightsSection } from '@/components/sections/MarketingHighl
 import { FaqSection } from '@/components/sections/FaqSection';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact & Free Growth Audit — Digital Marketing, SEO & Web Agency',
+  title: 'Contact Nexa | Book a Consultation or Audit',
   description:
-    'Request a free growth audit or custom project quote. Nexa serves small businesses, startups, and enterprises across Delhi, Noida, Mumbai, and Aligarh with digital marketing, SEO, web design & AI automation.',
+    'Contact Nexa for SEO, Google Ads, website development & AI automation across Aligarh, Noida, Delhi & Mumbai. Reply within 1 business day.',
   path: '/contact',
-  keywords: [
-    ...ALL_CITY_SEO_KEYWORDS,
-    ...DIGITAL_MARKETING_KEYWORDS.slice(0, 8),
-    ...WEB_DEVELOPMENT_KEYWORDS.slice(0, 6),
-    ...SEO_SERVICE_KEYWORDS.slice(0, 6),
-    ...SPECIALIZED_IT_ADS_KEYWORDS.slice(0, 6),
-  ],
 });
 
 export default function ContactPage() {
@@ -39,25 +28,26 @@ export default function ContactPage() {
             { name: 'Home', path: '/' },
             { name: 'Contact', path: '/contact' },
           ]),
-          buildOrganizationSchema(),
-          buildFaqSchema(),
+          buildLocalBusinessSchema({ path: '/contact' }),
+          buildFaqSchema(FAQ_ITEMS),
         ]}
       />
       <PageHero
         badge="Contact Us"
         title="Start Scaling Your Brand"
         highlight="Today"
-        description="Book a free growth audit or share your digital marketing, SEO, custom website, ecommerce, and automation goals—our strategists reply within 1 business day."
+        description="Book a free SEO & growth consultation or request a custom quote for SEO, digital marketing, website development, ecommerce, or AI automation."
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Contact' },
         ]}
         anchors={[
           { label: 'Inquiry Form', href: '/contact#contact-form' },
-          { label: 'Marketing Focus', href: '/contact#marketing-solutions' },
+          { label: 'Free SEO Audit', href: '/free-seo-audit' },
+          { label: 'Pricing', href: '/pricing' },
           { label: 'FAQs', href: '/contact#faqs' },
         ]}
-        ctaLabel="Quick Audit Popup"
+        ctaLabel="Free SEO Audit"
         ctaSource="Contact Page Hero"
       />
       <ContactFormSection />

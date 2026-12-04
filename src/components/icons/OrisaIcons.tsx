@@ -1,3 +1,4 @@
+import { siteConfig } from '@/config/site.config';
 import type { ServiceItem } from '@/types/site';
 
 export function ArrowRightDoubleIcon() {
@@ -171,7 +172,7 @@ export function SocialIconsList({
   const socials = [
     {
       name: 'Twitter',
-      href: 'https://x.com',
+      href: siteConfig.socials.x ?? '',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width={variant === 'footer' ? '16' : '18'} height={variant === 'footer' ? '15' : '18'} viewBox="0 0 16 15" fill="none" aria-hidden="true">
           <path
@@ -185,7 +186,7 @@ export function SocialIconsList({
     },
     {
       name: 'Facebook',
-      href: 'https://facebook.com',
+      href: siteConfig.socials.facebook ?? '',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path
@@ -197,7 +198,7 @@ export function SocialIconsList({
     },
     {
       name: 'Linkedin',
-      href: 'https://linkedin.com',
+      href: siteConfig.socials.linkedin ?? '',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path
@@ -209,7 +210,7 @@ export function SocialIconsList({
     },
     {
       name: 'Instagram',
-      href: 'https://instagram.com',
+      href: siteConfig.socials.instagram ?? '',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path
@@ -221,7 +222,7 @@ export function SocialIconsList({
     },
     {
       name: 'Youtube',
-      href: 'https://youtube.com',
+      href: siteConfig.socials.youtube ?? '',
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none" aria-hidden="true">
           <path
@@ -233,7 +234,7 @@ export function SocialIconsList({
         </svg>
       ),
     },
-  ];
+  ].filter((item) => Boolean(item.href));
 
   if (variant === 'footer') {
     return (

@@ -32,6 +32,8 @@ export function FaqSection() {
                     alt="Nexa digital marketing, SEO, and web engineering team consulting"
                     className="ripple-image ripples orisa-faq-media"
                     imgClassName="w-100 h-100 object-fit-cover"
+                    width={1088}
+                    height={738}
                   />
                 </div>
               </div>
